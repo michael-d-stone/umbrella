@@ -28,7 +28,11 @@ Do **not** expose PostgreSQL directly to browser clients. Umbrella/backend servi
 
 ## 3. Git and the saved-action journal
 
-**Accepted design intent (2026-10-28):** one meaningful saved action corresponds to one logical Git commit so history can be inspected and reconstructed at the level of user actions, not only as opaque database rows.
+**Accepted architectural requirement (2026-10-28; protocol unresolved, implementation pending):** one meaningful saved action corresponds to one logical Git commit so history can be inspected and reconstructed at the level of user actions, not only as opaque database rows.
+
+Git is the underlying local version-control engine. GitHub is not required, and commits are not automatically published anywhere. Users should see Save, History, Compare, and Restore; Umbrella can call ordinary Git without forking it merely to change the interface vocabulary. Repository layout and local versus remote storage remain design choices.
+
+Use Git selectively for suitable files and logical record representations. Keep live media in ordinary storage, preserve binary revisions through Borg, and reference those revisions from Git; do not assume all fifteen years of content belongs in a single Git repository. The interaction between file writes, commits, retries, restoration, permissions, and changes outside Umbrella needs design before implementation.
 
 PostgreSQL and Git do different jobs:
 
@@ -36,12 +40,23 @@ PostgreSQL and Git do different jobs:
 | --- | --- |
 | PostgreSQL | Live, transactional/queryable state |
 | Durable journal/outbox | Safely coordinate saved actions and the production of corresponding history entries |
-| Git | Human-inspectable, versioned logical history |
+| Git | Human-inspectable logical history, suitable text, and references to binary revisions |
+| Borg | Recoverable binary revisions with chunk deduplication; storage savings depend on actual content |
 | ZFS | Filesystem-level snapshots and recovery |
 
 **Important:** A database transaction and a Git commit are not naturally one atomic operation. A durable handoff/journal (or outbox) is the chosen *architectural intention*, not an implemented protocol. It must tolerate interruption, retry, duplication, and repair without silently losing actions.
 
-**Open technical design:** action envelope, unique action/change IDs, serialization, ordering, retry/idempotency, crash recovery, reconciliation, concurrent writers, Git repository partitioning, and database-to-Git divergence handling. Do not claim a tested implementation exists yet.
+The [journal specification](docs/specifications/journal.md) owns the protocol questions and required review before implementation. No tested synchronization implementation exists yet.
+
+### Automatic capture across applications
+
+**Accepted direction — 2026-11-14; not implemented:** history should accumulate automatically for covered sources, including edits made outside Umbrella. A shared change-detection and capture capability serves configuration files, documents, and photos; basic history must not require a participating editor or an explicit Umbrella Save. Coverage and exclusions remain unresolved, rather than implying that every accessible file is already included.
+
+Preserve an initial baseline before claiming earlier contents can be restored. Filesystem events indicate changes, not necessarily completed user actions or their authors. Grouping multiple writes or replacement saves into stable revisions, reconciling missed events, and capturing intermediate versions require design. Participating applications can provide richer operation descriptions; without that evidence, record an observed file change rather than inventing an edit recipe or attribution.
+
+Use Git for suitable text and logical revision records, and Borg for binary revision contents such as PNGs. Git records must identify the exact recoverable Borg archive/path and content hash using a reference format still to be specified. Borg deduplication does not guarantee small storage costs for visually small changes to compressed images. Restore a preserved version as a new action. Retention must preserve every Borg revision required by retained history; deduplication is not itself a retention policy.
+
+A revision is complete only when its required contents and history are durably recorded. The conceptual direction is pending journal entry → successful content capture → corresponding Git history → completed journal entry. This is a design outline, not a reviewed crash-recovery or PostgreSQL transaction protocol. See [the decision record](docs/decisions/0002-automatic-history-and-checkpoints.md).
 
 ## 4. Edits and deletion
 
@@ -51,7 +66,15 @@ PostgreSQL and Git do different jobs:
 
 ## 5. ZFS and backup
 
-ZFS snapshots provide a recovery layer for filesystems/datasets, including relevant datasets for the database and projects. They are complementary to Git and PostgreSQL, not substitutes for a planned backup and restore procedure.
+ZFS snapshots provide a recovery layer for filesystems/datasets, including relevant datasets for the database and projects. They are complementary to Git, Borg, and PostgreSQL, not substitutes for a planned backup and restore procedure.
+
+**Accepted checkpoint direction — 2026-11-14; not implemented:** capture revisions continuously and periodically checkpoint the completed history system. Briefly gate new history writes, finish in-flight captures, and snapshot the coordinated datasets before resuming queued work. Borg maintenance/pruning and Git writers must participate in that coordination; simply invoking a snapshot after one command finishes leaves a race with the next writer. Snapshot cadence need not match individual revisions.
+
+A journal makes interrupted work recoverable; a coordinated snapshot preserves a recovery point. Neither replaces the other. Place related storage in a topology that supports a consistent snapshot scope where practical. ZFS recursive snapshots are simultaneous across descendants, but filesystem consistency alone does not establish application-level completion. PostgreSQL data and required recovery files need an explicit coordinated recovery plan; cross-pool and remote stores cannot be assumed to share one atomic ZFS snapshot.
+
+Separately, an optional source snapshot can give Borg stable input when the source resides on ZFS. That source snapshot and the later history checkpoint serve different purposes. Coverage must also support sources without ZFS; source snapshots do not establish that every application save has been captured.
+
+References: [OpenZFS snapshots](https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Datasets/Snapshots%20and%20Clones.html), [Borg repository locking](https://borgbackup.readthedocs.io/en/stable/usage/lock.html), and [Borg storage structures](https://borgbackup.readthedocs.io/en/stable/internals/data-structures.html).
 
 **Do not assume** a raw filesystem snapshot of a live database is by itself a complete, tested disaster-recovery plan. Backup consistency, replication/off-machine backups, recovery point expectations, and restore tests are open.
 

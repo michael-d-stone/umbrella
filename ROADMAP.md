@@ -10,6 +10,17 @@ Build the agreed plain HTML directory browser with JetBrains Mono, close to the 
 
 Keep repositories on the owner's server, with cgit providing the simple browser view behind the VPN and HTTPS. Applications such as the Etsy helper contribute meaningful local history while remaining independently useful. See [data and history](DATA-AND-HISTORY.md) and [Etsy history](APPLICATIONS.md#etsy-listing-changes--local-and-remote-history).
 
+## Planned: automatic history and coordinated checkpoints
+
+**Accepted direction — 2026-11-14; not implemented.** See [automatic capture](DATA-AND-HISTORY.md#automatic-capture-across-applications) and the [journal review requirements](docs/specifications/journal.md).
+
+- [ ] Define coverage/exclusions and initial baseline capture; evaluate discovery records as policy input.
+- [ ] Specify stable revision boundaries, missed-change reconciliation, and capture from external editors.
+- [ ] Define Git logical records and Borg binary references, retention dependencies, and restoration.
+- [ ] Specify and review journal invariants, durability, retry/reconciliation, and failure scenarios before implementation.
+- [ ] Define coordinated checkpoint gates, repository maintenance locking, dataset topology, and database recovery requirements.
+- [ ] Evaluate optional source snapshots for stable input and test recovery from interrupted captures and completed checkpoints.
+
 ## Planned: encrypted ZFS backups to Backblaze B2
 
 **Accepted direction — 2026-11-04.** Use ZFS send streams and rclone with the owner's existing B2 storage.

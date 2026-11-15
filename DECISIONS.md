@@ -1,7 +1,8 @@
 # Umbrella — Decision Register
 
-**As of:** 2026-10-30  
-Statuses reflect conversation intent, *not* implementation completion.
+**Updated:** 2026-11-14 (automatic capture, Git/Borg history, and ZFS checkpoint direction recorded; protocols remain open)
+
+Statuses reflect accepted requirements and conversation direction, *not* implementation completion. Accepted architecture may still require a specified and reviewed protocol. The [foundational decision](docs/decisions/0001-foundational-architecture.md) records rationale and consequences; subject documents and specifications own the details.
 
 | ID | Status | Decision / direction | Notes |
 | --- | --- | --- | --- |
@@ -43,6 +44,9 @@ Statuses reflect conversation intent, *not* implementation completion.
 | U-036 | **Accepted methodology — 2026-11-04** | Preserve sources, derive consistent representations for Umbrella/AI/history, and present useful results through familiar interfaces. | [Data methodology](DATA-AND-HISTORY.md#8-sources-representations-and-presentation); text extraction does not require text-based user editing. |
 | U-037 | **Longer-term goal — 2026-11-04** | AI helps people create modules for information not yet represented. | [Module-authoring goal](docs/specifications/modules.md#longer-term-ai-assisted-module-creation); documented contracts, samples, and validation; not implemented. |
 | U-038 | **Design guidance — 2026-11-04** | Keep API knowledge inside small connectors; prefer files and maintained tools, and handle interruptions predictably. | [Connector guidance](docs/specifications/modules.md#maintainable-service-connectors); resumable reads, explicit publishing, authentication, evidence, and repairable failures; implementation pending. |
+| U-039 | **Accepted direction — 2026-11-14** | Capture history automatically for covered changes, including edits made outside Umbrella. | Shared detection/capture capability; coverage, exclusions, baselines, revision boundaries, and attribution remain open. |
+| U-040 | **Accepted direction — 2026-11-14** | Combine Git logical/text history with Borg binary revisions. | Exact references, retention, durability, and recovery protocol pending; [decision record](docs/decisions/0002-automatic-history-and-checkpoints.md). |
+| U-041 | **Accepted direction — 2026-11-14** | Periodically checkpoint completed history with coordinated ZFS snapshots; retain journal recovery between checkpoints. | Gate writers and maintenance; optional source snapshots stabilize input; database/cross-store recovery still open. |
 
 ## Conflict resolution / migration notes
 

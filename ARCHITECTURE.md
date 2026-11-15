@@ -50,6 +50,7 @@ Expose selected ordinary directories through a small web interface. Start with b
 
 The first browse/download slice can use nginx directory listings or simple generated HTML. Write operations need a backend. There is no requirement to introduce a JavaScript framework, PostgreSQL, Nextcloud, a forked file manager, or an always-running AI service just to browse files. PostgreSQL remains the target for future shared structured transactional state; that target does not force the initial file browser to depend on it.
 
+Separate file content from derived indexing and analysis. A derived search index should be rebuildable; user corrections, relationships, and history are durable information, not disposable cache. Automatic history must include covered edits made by other tools, with Git for suitable text/logical history and Borg for binary revisions. Change detection and capture belong to the shared foundation; coverage, revision boundaries, and failure/recovery behavior remain open. See [automatic capture](DATA-AND-HISTORY.md#automatic-capture-across-applications). The PostgreSQL–Git journal remains subject to its [required protocol review](docs/specifications/journal.md).
 
 A future inventory capability may discover configurations and dotfiles within selected roots, then track chosen files. Observing a change made by an external application does not establish its author or intent. Expose only selected content through the browser; tracking a dotfile does not make `.git` directories or credentials downloadable.
 

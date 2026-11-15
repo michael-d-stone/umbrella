@@ -34,4 +34,26 @@ When a discussion changes the architecture:
 3. Keep discarded ideas or reversals visible as history instead of silently rewriting the past.
 4. Commit documentation changes to this repository when ready for review.
 
-**Not yet done:** these files have not been added or committed to any existing GitHub/local repository. The Project source inventory available during this pass included three `Responsive view modes.txt` files, not a complete archive of all earlier materials.
+The original conversation-source inventory was incomplete; see [documentation sources](DECISIONS.md#documentation-sources-and-status-labels).
+
+## Questions raised by the filesystem-first direction
+
+- Coverage and exclusions for automatic history: which sources/files qualify, initial baselines, unavailable or inaccessible sources, and how coverage is explained. **Discussion question — 2026-11-14:** can accumulated discovery records inform inclusion over time? No automatic inclusion policy or learning mechanism has been selected.
+- Repository partitioning and exact Git–Borg references; retention that preserves referenced contents.
+- How filesystem events become stable revisions, how missed changes are reconciled, and what attribution is supported by evidence. Automatic capture outside Umbrella is now an agreed direction, not an open yes/no choice.
+- File-action durability, ordering, retries, recovery, and restore behavior before adding write/history operations. The [Git/Borg capture and periodic ZFS checkpoint direction](docs/decisions/0002-automatic-history-and-checkpoints.md) is agreed; the detailed journal protocol and checkpoint coordination still require specification and review.
+- Selected configuration/dotfile inventory, secret handling, and rebuilding settings that are not ordinary files.
+- Which cloud sources to import or synchronize, and how originals, provenance, duplicates, metadata, and deletion are handled.
+- How ownership and records survive application replacement; universal interchange and semantic mapping remain design work.
+
+## Etsy history implementation
+
+The [two directions of Etsy history](APPLICATIONS.md#etsy-listing-changes--local-and-remote-history) are accepted goals. Define refresh/event support and frequency, fields and variation identities, meaningful-difference normalization, durable action states, conflict detection, read-back/reconciliation, retry behavior, and correlation of outgoing actions with later observations. Do not infer a complete remote event history from snapshots or automatically push changes just because a refresh found a difference.
+
+## Scan identification implementation
+
+For the [planned scan-analysis capability](ROADMAP.md#planned-identify-old-scans), choose sample files and languages, evaluate OCR quality and mixed image/text layouts, define output/provenance storage and search integration, and decide if image analysis adds useful identification. Tool packaging, optional model selection, correction preservation, and analysis-history behavior remain open.
+
+## Storage adapter implementation
+
+Define the [adapter interface](docs/specifications/modules.md#storage-access-adapters), source configuration, capability reporting, content streaming/source-link behavior, credentials and permission checks, error/reconnect mapping, and consistency/version handling. Reuse OS mounts first. Native protocol stacks and a universal filesystem are not prerequisites.
