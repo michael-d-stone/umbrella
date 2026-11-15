@@ -6,8 +6,8 @@ These are placeholders for decisions as the implementation gets real. They are i
 
 ## First: enough to make the initial apps work
 
-1. **Identity:** ID format/creation, native-ID mapping, import and deduplication, object vs. file-content identity.
-2. **Integration boundary:** minimal public API/SDK contract for registering or resolving identity, type, relationships, and access; how an app stays standalone or siloed.
+1. **Identity:** resolve the [identity protocol questions](docs/specifications/identity.md).
+2. **Integration boundary:** define the [module contract](docs/specifications/modules.md#open-decisions), including relationships, access, and standalone/offline reconciliation.
 3. **Application ownership:** the detailed boundary between SlutTV browsing/catalog work, SlutOS data collection and analysis, and other applications.
 4. **Persistence topology:** which databases/schemas/processes belong to Umbrella vs. individual apps; migration strategy for existing SQLite-based analyzer data.
 5. **Journal/Git implementation:** specify and review the [journal protocol](docs/specifications/journal.md#required-review-before-implementation) before implementation.

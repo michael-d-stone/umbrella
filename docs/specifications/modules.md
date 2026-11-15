@@ -33,6 +33,35 @@ The future integration contract must default to no sharing and let users grant s
 
 Future disconnection must revoke future access, stop integration activity, and leave standalone storage usable. Treatment of already shared copies, in-flight actions, identity links, and permanent history needs specification; removing a declaration alone cannot revoke previously issued credentials or erase copies. This proof of concept issues no credentials.
 
+## Storage access adapters
+
+**Accepted boundary — 2026-11-04; interface not specified:** Umbrella delegates filesystem/network access to existing mounts, storage software, and source-specific adapters. An adapter may be a small integration with an existing tool, not another standalone service.
+
+The common boundary should expose source identification, listing/enumeration, available metadata, and authorized reads. Optional capabilities include source-native search, change cursors, writes, conditional/version-aware updates, and seek/range access. Declare unsupported or unknown capabilities rather than silently promising local-filesystem semantics.
+
+Normalize results for search and identity while preserving original source identifiers, locators, version tokens, and relevant limitations. Paths, timestamps, rename behavior, permission checks, and consistency guarantees differ by source. The core remains source-independent; adapters handle those differences, errors, and reconnect behavior.
+
+OS-mounted local/NFS/SMB paths are the minimal first integration; API sources can follow through the same conceptual boundary. Umbrella's indexes, analysis outputs, managed history, and caches stay in its configured storage, outside the indexed roots. See [delegated storage access](../../ARCHITECTURE.md#delegate-storage-access).
+
+This is a requirements boundary, not a finalized API or permission system. It adds no fields or behavior to the current experimental discovery manifest.
+
+## Maintainable service connectors
+
+**Design guidance — 2026-11-04; implementation pending:** ordinary files first, maintained tools next, small direct API connectors where needed. Add ongoing synchronization when its usefulness justifies maintaining it. Judge each connection by the continuing responsibility it adds and the work it saves.
+
+Keep provider-specific authentication, fields, pagination, version handling, and errors inside a small connector. Browsing, search, and OCR consume understandable records and files with their source attached; changing providers should not require rewriting those consumers.
+
+- **Access and dependencies:** reuse OS mounts, exports, and maintained download tools when sufficient. Direct APIs should earn their upkeep through useful capabilities such as permissions, remote history, change tracking, or publishing. Choose libraries by documented behavior, supported releases, security maintenance, compatibility guarantees, and an exit path, rather than age alone. Use a maintained authentication library or SDK where helpful; a small HTTP client may suffice for a small API.
+- **Interruption and recovery:** set timeouts, follow pagination, save resumable progress, respect rate limits, and retry temporary failures with bounded increasing delays and jitter. Use supported change tracking where useful; define recovery when a saved cursor expires. Resume safely after restarts and interrupted downloads.
+- **Writes:** treat publishing as a separate capability. Use supported idempotency/request identifiers and version checks. If an outcome is uncertain, reconcile with the provider before retrying a potentially duplicating operation. A lost response does not prove failure, and providers do not all offer the same guarantees.
+- **Authentication:** use supported login flows, refresh credentials where supported, keep secrets separately, and request only necessary permissions. Explain when user reconnection is required.
+- **Visibility:** expose last successful refresh, coverage, and failures. An unavailable source is not evidence of deletion. Keep useful diagnostics without logging credentials or private document contents.
+- **Evidence and validation:** preserve source IDs, versions, and suitable downloaded originals so local analysis can be rerun. Test expired credentials, interruptions, pagination, unexpected fields, rate limits, uncertain write outcomes, and compatibility changes at the connector boundary. Prefer stable API versions with documented compatibility policies.
+
+For example, download a spreadsheet and record its source and version, then let local tools extract and index it. Browsing and searching the retained copy can continue during a provider outage, with freshness visible. Publishing is deliberate and checks for remote changes first. This extends the [local office-file workflow](../../APPLICATIONS.md#google-workspace-local-files-first); it does not require permanent two-way synchronization.
+
+Provider-specific protocols, dependencies, credentials storage, retry limits, and reconciliation rules still need implementation decisions. These requirements do not change the discovery manifest or imply implemented connectors.
+
 ## Open decisions
 
-Capability schemas and version negotiation, transport, authentication, consent, revocation, domain trust, interoperability tests, and record mapping remain unresolved. A future protocol must allow independent implementations without a central approval gate.
+Capability schemas, schema evolution, and version negotiation, transport, authentication, consent, revocation, domain trust, interoperability tests, relationship schemas and vocabulary, record formats and mapping, export, standalone/offline reconciliation, and API/SDK endpoint design remain unresolved. A future protocol must allow independent implementations without a central approval gate.

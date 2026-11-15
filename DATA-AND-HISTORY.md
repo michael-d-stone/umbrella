@@ -14,7 +14,9 @@ Separate at least conceptually:
 - File content hashes, which identify content but are not necessarily the same thing as conceptual object identity.
 - Provenance: source, ingest method, observations, edits and the version of tools/models that produced *derived* information when applicable.
 
-**Open:** ID format, collision policy, import/export/merge behavior, multi-device creation, deduplication rules, type registration, and relation representation.
+Local paths, network paths, and remote-service locators belong to a source mapping; they are not the durable identity itself. See [files stay where they belong](ARCHITECTURE.md#files-stay-where-they-belong) for centralized metadata, network availability, and search-coverage requirements.
+
+See the [identity specification](docs/specifications/identity.md) for unresolved identity protocol questions; relationship and exposure contracts remain in the [module specification](docs/specifications/modules.md#open-decisions).
 
 ## 2. PostgreSQL and current tools
 

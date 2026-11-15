@@ -4,7 +4,25 @@
 
 ## Priority and scope
 
-**Accepted:** Build Umbrella primarily to make the owner's own applications useful. The first two integration targets are **StashOS** and **SlutOS**. In parallel, make the *small* Umbrella contract sufficiently general that independent developers can integrate their apps. Avoid a broad platform implementation or interactive AI workbench now.
+**Accepted:** Build for the owner's daily life. The current starting direction is a minimal browser view of files; **SlutTV** and **SlutOS** remain key applications to connect. The [whole-life vision](VISION.md) also includes files, Google Docs and Sheets or FOSS equivalents, receipts, databases, and other information the owner wants to bring together. AI should help find useful connections across the connected sources.
+
+Start with useful integrations while keeping the shared contract small and open to independent developers. The broader scope does not require connecting everything before any part can be useful.
+
+## Small independent tools and storage integrations
+
+The E46 audio-CD burner is an example of a small application that already solves a useful job. It should be able to participate without becoming a large suite or moving its code into Umbrella.
+
+Connections to iCloud, Google Drive/Photos, Dropbox, or FOSS alternatives can bring accumulated material into storage the owner controls. These services expose different kinds of data and do not provide one universal synchronization protocol. Import/copy, ongoing synchronization, backup, metadata preservation, and deletion propagation need explicit choices for each connection. No cloud connector has been selected or implemented here.
+
+Nextcloud could provide capabilities when useful, but its footprint makes it a poor default assumption for the current minimal file-browser direction. Forking Nextcloud or another application is not a requirement for belonging under Umbrella.
+
+## Google Workspace: local files first
+
+**Accepted workflow direction — 2026-11-04; not implemented:** pull selected office files to local disk, search/edit/version them with existing tools, and upload selected changes back to Google when wanted. Prefer occasional import and reviewed publishing to maintaining live read/write integration. Keep source IDs/URLs, import time, and the last imported baseline in Umbrella-owned storage. Check for intervening Google changes before updating an existing remote document; do not silently replace a newer copy.
+
+Use Markdown for suitable prose. For spreadsheets, **XLSX is the first export candidate to test**, with ODS another supported option; retain an editable workbook rather than flattening it to Markdown. CSV exports are limited to one sheet and do not represent an entire workbook. Google lists the [available export formats](https://developers.google.com/workspace/drive/api/guides/ref-export-formats). Test representative files for formulas, formatting, and Google-specific features before trusting a round trip. An export does not capture Google's entire collaboration environment.
+
+Git can retain workbook snapshots and a consistent text extraction of cells/formulas for comparison. The extraction mainly feeds Umbrella and AI; people see useful changes such as “Inventory D42: $20 → $22.” Keep familiar spreadsheet editors, including Google Sheets when useful. Switching to terminal spreadsheet editing or a new office suite is not a requirement. Extraction storage, source linkage, and restoration follow the general [source/representation methodology](DATA-AND-HISTORY.md#8-sources-representations-and-presentation). Manual import/export remains a valid starting point, and no Google API implementation is selected here.
 
 ## SlutTV — media domain
 

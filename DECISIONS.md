@@ -33,6 +33,11 @@ Statuses reflect conversation intent, *not* implementation completion.
 | U-026 | **Recommended — 2026-11-01** | Native WireGuard for private access; verify network reachability first. | [VPN recommendation](UI-AND-DEPLOYMENT.md#5-recommended-vpn-wireguard); not yet deployed. |
 | U-027 | **Recommended — 2026-11-01** | nginx HTTPS with automated Let's Encrypt DNS-01 issuance/renewal. | [HTTPS recommendation](UI-AND-DEPLOYMENT.md#6-recommended-https-nginx-and-automated-dns-validation); domain/provider open. |
 | U-028 | **Possible capability — 2026-11-01** | Discover and selectively track configurations/dotfiles. | Scope, attribution, and secret handling remain open. |
+| U-032 | **Accepted requirements — 2026-11-04** | Files can stay across supported storage locations; keep metadata in Umbrella-owned storage with no automatic per-folder .Umbrella directories or sidecars. | [Architecture](ARCHITECTURE.md#files-stay-where-they-belong); read-only indexing, explicit coverage/freshness, and outage-aware reconciliation. |
+| U-033 | **Accepted direction — 2026-11-04** | Delegate filesystem/network access to existing mounts, storage software, and adapters; keep the core independent of storage protocols. | [Access boundary](ARCHITECTURE.md#delegate-storage-access); capabilities differ; interface not implemented. |
+| U-034 | **Accepted principle — 2026-11-04** | Use existing software at the lowest practical level and minimize the complexity Umbrella adds. | Ordinary Linux paths, small commands, Git, portable formats, and readable interfaces; abstractions must earn their upkeep. |
+| U-035 | **Accepted workflow direction — 2026-11-04** | Google office work uses local exports and Git, with occasional reviewed publishing. | [Office-file workflow](APPLICATIONS.md#google-workspace-local-files-first); spreadsheet format/editor evaluation remains open. |
+| U-038 | **Design guidance — 2026-11-04** | Keep API knowledge inside small connectors; prefer files and maintained tools, and handle interruptions predictably. | [Connector guidance](docs/specifications/modules.md#maintainable-service-connectors); resumable reads, explicit publishing, authentication, evidence, and repairable failures; implementation pending. |
 
 ## Conflict resolution / migration notes
 
