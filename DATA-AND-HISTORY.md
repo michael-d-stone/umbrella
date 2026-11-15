@@ -1,6 +1,6 @@
 # Umbrella — Data, Identity, and Durable History
 
-**Snapshot:** 2026-10-30
+**Updated:** 2026-11-14
 
 ## 1. Identity and provenance
 

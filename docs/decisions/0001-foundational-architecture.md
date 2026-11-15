@@ -21,3 +21,7 @@ Discovery and authorization must be separate. Coordination across database and G
 ## Deferred
 
 This decision does not select identity encodings, trust models, schemas, journal ordering, action boundaries, deployment topology, or snapshot policies. The local manifest experiment does not settle these decisions. PostgreSQL–Git synchronization awaits a specified and reviewed protocol. License selection is pending.
+
+## Later clarification — 2026-11-01
+
+The owner clarified the broader [whole-life vision](../../VISION.md). The small foundation supports that experience. Headless operation and the ability to use tools without AI remain requirements; the everyday screen and AI relationship-finding are intended parts of the experience. The deferred all-purpose AI workbench is a separate idea. This clarification selects no implementation protocol or deployment stack.

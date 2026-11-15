@@ -1,51 +1,58 @@
-# Umbrella — Architecture Notes
+# Umbrella
 
-**Working snapshot:** 2026-10-30  
-**Status:** Reconstructed design record; not a specification or implemented-system description.
+**Your whole life, under one umbrella.**
 
-Umbrella is the small, reusable foundation underneath independently useful applications. It gives records stable identity, lets applications express meaningful relationships, controls shared access, and preserves history and provenance. It is **not** a giant application that absorbs every specialized tool.
+Umbrella is a place for everything that makes up your life: SlutOS, SlutTV, files, documents, spreadsheets, receipts, databases, and whatever else you want to keep. You should be able to find your stuff, see how it connects, and get useful help from it without having to keep all those connections in your head.
 
-The near-term purpose is personal: make **StashOS** and **SlutOS** useful. The foundation should still be small and general enough that independent developers can make their own applications Umbrella-compatible without asking for permission or requiring core changes.
+AI should help it notice things automatically. A repeated purchase might reveal a small saving. A familiar editing task might have a faster way to do it. Something in your media library might fit a preference you have described.
 
-## Where to read
+The goal is to make daily life easier and help you improve in ways that matter to you. Keep the original information, give Umbrella and AI consistent representations to work with, and show people useful results through familiar interfaces.
 
-| Document | Contents |
-| --- | --- |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Purpose, layers, boundaries, and integration principles |
-| [DATA-AND-HISTORY.md](DATA-AND-HISTORY.md) | `umbrellaID`, PostgreSQL, Git, journal, tombstones, ZFS |
-| [APPLICATIONS.md](APPLICATIONS.md) | StashOS, SlutOS, external integrations and what stays separate |
-| [UI-AND-DEPLOYMENT.md](UI-AND-DEPLOYMENT.md) | Web UI, Near/Touch/Couch modes, nginx, HTTPS, VPN, host choices |
-| [DECISIONS.md](DECISIONS.md) | Accepted decisions vs. directions vs. proposals |
-| [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | What remains undecided; no premature implementation choices |
+## The starting point
 
-## How to read the status labels
+A simple browser view of ordinary files and folders, like a plain download-mirror directory listing, using **JetBrains Mono**. Keep the footprint low and the connection to the filesystem direct. Files can stay on local disks, NFS/SMB shares, or supported connected services; Umbrella keeps its metadata in its own storage instead of scattering .Umbrella folders through yours. Add upload, editing, history, and restore in small steps. Indexing and AI can help make sense of fifteen years of material scattered across different places.
 
-- **Accepted:** The user explicitly chose this direction in conversations.
-- **Direction:** A working architecture choice discussed and agreed as a default, but not final implementation detail.
-- **Proposal:** A possible feature, tool, or design idea; not approved as a requirement.
-- **Open:** No settled decision or no enough evidence to call it settled.
+Open one private address over a VPN. Git can provide history behind ordinary actions such as Save and Restore; using it does not require GitHub. See [the interface and hosting plan](UI-AND-DEPLOYMENT.md) for the agreed direction and VPN/HTTPS recommendation. This starting point is not implemented yet.
 
-## Schematic (conceptual, not deployment topology)
+## What using it should feel like
 
-```text
-Independently useful applications / external sources
-     |                  |                  |
-  StashOS             SlutOS          future apps
-     \                  |                  /
-       optional Umbrella integration contract
-             | identity / type / access
-             | relationships / provenance / time
-             | durable actions / history
-             v
-       PostgreSQL transactional state
-       journal/outbox -> Git logical history
-       file/object storage -> ZFS snapshots
-```
+“I want my life to feel contained.”
 
-An app may remain independent, or may opt into sharing only some records/relationships. **No box here dictates a microservice, process, language, or database schema.**
+A screen opposite you that holds whatever you want it to hold: something you are working on, something you want to remember, or something you want help with. It should be a place to return to that offers a sense of support and co-regulation as you go about your day.
 
-## Sources and limits
+You decide what belongs there and what it can do with your information.
 
-This snapshot consolidates the Umbrella conversation of **2026-10-30**, three Project sources all titled `Responsive view modes.txt`, and prior Umbrella discussions (particularly **2026-10-28–29**) recoverable from conversation context. Earlier SlutOS discussions supplied additional background on existing media-analysis work.
+## Keep your information when your tools change
 
-This is a **first pass**, not an exhaustive audit of every prior Project conversation or all files on the Debian machine. In particular, any code repositories and older Project-source attachments that were not accessible in this pass have **not** been reviewed. When source discussions disagreed across time, later explicit Umbrella choices are described as target architecture, while existing tool implementations are described separately.
+The original seed was a JDE-to-SAP migration that still left people dependent on JDE. Information and its history should outlive the software that created them. Umbrella applies that idea to running your own life; the [vision](VISION.md) connects that origin to the wider ambition.
+
+## Simple to live with, simple to run
+
+**We simplify. We get things done.** Use dependable software at the lowest practical level and add only what makes the job easier. Linux makes an NFS share available as files; Umbrella can use those files without knowing the network protocol. Git keeps history. Markdown keeps suitable documents editable and portable. JetBrains Mono, sized for the viewing distance, keeps the interface readable from the couch.
+
+Use familiar tools, including a terminal, wherever they already work well. For Google office documents, prefer explicit downloads, local work and history, and occasional reviewed uploads over an always-running two-way integration. Preserve each file in a format suited to its content; spreadsheets need more than Markdown.
+
+The direction is self-hosted and FOSS-first, with open standards, replaceable parts, and upgrades under your control. People should benefit from these components without needing to learn or manage each one. Every addition must justify the work it saves.
+
+## How the apps fit
+
+SlutTV and SlutOS are key applications to connect: SlutTV provides the media experience, while SlutOS collects and analyzes data. Files, Google Docs and Sheets or FOSS equivalents, receipts, databases, and other tools belong in the wider vision too. Applications can keep their own storage and work on their own while contributing to one connected experience. A small shared technical core supports that experience.
+
+## What exists today
+
+This repository contains design documents and a small experiment that finds application declarations. It does not yet bring your life together or provide the AI assistance described above.
+
+To try the experiment, see [the discovery README](poc/README.md). No third-party packages or database are needed.
+
+## Read more
+
+- [Vision](VISION.md): what Umbrella is for and the experience it should create.
+- [One thing, many contexts](docs/specifications/one-thing-many-contexts.md): enter information once, use it across your life; the Venn canopy concept.
+- [Applications](APPLICATIONS.md): SlutTV, SlutOS, and the things to connect.
+- [UI and deployment](UI-AND-DEPLOYMENT.md): the screen and how to run it.
+- [Architecture](ARCHITECTURE.md) and [data and history](DATA-AND-HISTORY.md): how the foundation could support it.
+- [Roadmap](ROADMAP.md): practical next steps, including encrypted ZFS backups to B2.
+- [Decisions](DECISIONS.md) and [open questions](OPEN-QUESTIONS.md): what is settled and what still needs work.
+- [Contributing](CONTRIBUTING.md): development checks and license policy.
+
+License selection is pending; all rights are reserved until a license is selected. FOSS-first describes the intended direction.
