@@ -62,6 +62,14 @@ For example, download a spreadsheet and record its source and version, then let 
 
 Provider-specific protocols, dependencies, credentials storage, retry limits, and reconciliation rules still need implementation decisions. These requirements do not change the discovery manifest or imply implemented connectors.
 
+## Longer-term: AI-assisted module creation
+
+**Owner's goal — 2026-11-04; not implemented:** consistent source representations and module contracts should eventually let AI help people add capabilities for information not yet represented.
+
+An assistant could use source documentation, representative samples, existing tools, and expected results to propose an extractor, mapping, or small integration. Reuse the [source/representation methodology](../../DATA-AND-HISTORY.md#8-sources-representations-and-presentation), preserving evidence, limitations, access boundaries, and original data. A module can remain a small command or function; generated integrations do not require a new service.
+
+Validate proposed behavior against representative fixtures and expected changes before enabling real writes. Missing source access or documentation may require user input; this goal does not promise automatic support for every format or service. Neither a final module-authoring interface nor an autonomous execution policy is selected. This goal is distinct from requiring a general AI workbench as the first implementation.
+
 ## Open decisions
 
 Capability schemas, schema evolution, and version negotiation, transport, authentication, consent, revocation, domain trust, interoperability tests, relationship schemas and vocabulary, record formats and mapping, export, standalone/offline reconciliation, and API/SDK endpoint design remain unresolved. A future protocol must allow independent implementations without a central approval gate.

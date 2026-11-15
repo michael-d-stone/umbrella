@@ -6,6 +6,18 @@
 
 Build the agreed plain HTML directory browser with JetBrains Mono, close to the filesystem. Add useful write/history actions in small steps. See [interface and private hosting](UI-AND-DEPLOYMENT.md).
 
+## Planned: identify old scans
+
+**Accepted direction — 2026-11-04.** A small analysis tool does the work; Umbrella makes the results findable and connected.
+
+- [ ] Inventory a selected folder while preserving original files.
+- [ ] Evaluate Tesseract on representative scans, with OCRmyPDF for searchable PDF derivatives where useful.
+- [ ] Save extracted text, suggested descriptions/categories, evidence, and processing provenance.
+- [ ] Allow unknown results and user corrections; preserve corrections when analysis is rerun.
+- [ ] Expose the results through Umbrella search and suggest relationships to existing records.
+
+Start with on-demand processing. Image analysis and model selection remain open. See the [scan-identification workflow](DATA-AND-HISTORY.md#scan-identification-workflow) for the intended behavior.
+
 ## Planned: search across storage locations
 
 **Accepted requirements — 2026-11-04.** Files can stay on local storage, NFS/SMB shares, and supported connected services. Keep Umbrella's metadata in its own storage.
@@ -29,3 +41,14 @@ Follow the [local-file workflow](APPLICATIONS.md#google-workspace-local-files-fi
 - [ ] Test reviewed reupload, remote-change conflicts, and format fidelity before automating the exchange.
 
 Apply the simplicity test to each addition: reuse an existing file operation, command, or format when it completes the job with less ongoing maintenance.
+
+## Planned: consistent representations for analysis
+
+Apply the [source/representation methodology](DATA-AND-HISTORY.md#8-sources-representations-and-presentation) while keeping familiar user-facing editors.
+
+- [ ] Prove the method on workbook snapshots and another useful source, such as scan extraction or Etsy observations.
+- [ ] Preserve exact source/version linkage, stable structured output, tool provenance, and unknown/omitted fields.
+- [ ] Compare meaningful data changes and show understandable summaries with supporting evidence.
+- [ ] Keep source snapshots and user corrections independently of rebuildable indexes.
+
+**Longer-term goal:** let AI help draft and validate small modules for unsupported sources using documented contracts, samples, and existing tools. See [AI-assisted module creation](docs/specifications/modules.md#longer-term-ai-assisted-module-creation). No automatic module builder is implemented.

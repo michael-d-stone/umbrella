@@ -58,3 +58,35 @@ ZFS snapshots provide a recovery layer for filesystems/datasets, including relev
 ## 6. Source observations vs. interpretation
 
 Keep human observations, imported facts, and AI/algorithm-derived suggestions distinguishable. Preserve provenance and algorithm/model version where feasible; the user remains the authority on personal interpretations. This is especially important for SlutOS analysis and future suggestions.
+
+## 7. Understanding accumulated files and configurations
+
+A concrete use case is bringing together fifteen years of material from three places and asking what it is. Preserve originals and source locations while deriving hashes, extracted text, classifications, and suggested relationships. Duplicate detection and AI labels are reviewable findings, not automatic permission to delete, relocate, or redefine records.
+
+### Scan identification workflow
+
+**Accepted direction — 2026-11-04; not implemented.** Start with an on-demand command operating on a selected folder, saving results for Umbrella's search. No continuously running AI service is required.
+
+1. **Inspect:** record format, dimensions/page information, existing metadata, source location, and content hash.
+2. **Read text:** evaluate [Tesseract](https://tesseract-ocr.github.io/tessdoc/) for printed text in images. For scanned PDFs, [OCRmyPDF](https://ocrmypdf.readthedocs.io/en/latest/introduction.html) can create a searchable derivative; reuse existing text where suitable. Test orientation, language, layout, and image quality on representative files.
+3. **Suggest an identity:** use extracted text and optional image analysis to propose a document type, description, names, or dates. OCR alone does not establish what an image depicts. Keep uncertain fields unknown rather than inventing details.
+4. **Suggest connections:** compare with known files and records for related items, purchases, dates, or inventory references. Treat proposed matches and duplicates as findings for review.
+5. **Review and search:** expose evidence and suggestions through Umbrella, allow corrections, and make accepted information and extracted text searchable. Keep recognized text, model suggestions, and user-confirmed information distinguishable.
+
+For example, scan0042.tif might be suggested as a Chevrolet magazine advertisement based on recognized words, with publication and date left unknown. This is an illustrative suggestion, not a reliable identification from the filename.
+
+Keep original bytes intact. Store OCR text, any searchable PDF, and analysis outputs in Umbrella's own configured storage, linked to the source file/hash; do not place automatic sidecars or hidden directories beside indexed files. Record the tool/model version, processing time, and available evidence so results can be understood or regenerated. Reprocessing must preserve user corrections and durable relationships. Decide output formats, storage, search integration, model choice, and change/history rules before implementation.
+
+Configuration files and dotfiles are another possible capability. An inventory can discover candidates; tracking scope, secret handling, attribution of external changes, and reconstructing a working environment remain open. Some settings live outside plain files, so a dotfile repository alone is not a complete machine backup.
+
+## 8. Sources, representations, and presentation
+
+**Accepted methodology — 2026-11-04; not implemented:** keep original/source information, derive consistent machine-readable representations, and present the parts useful to the person. The representation primarily supports Umbrella, AI, search, relationships, and change analysis. Users keep suitable familiar editing interfaces; they do not need to read or edit raw representations.
+
+For example, preserve a workbook snapshot for reopening/restoration and extract sheet/cell identities, values, and formulas into stable structured text for comparison. Link the extraction to the exact source snapshot/version and extraction tool/version. Distinguish changed formulas from changed calculated results where the source supports that distinction. An extraction need not reconstruct the full workbook, so retain the workbook itself. The office-file format and editor remain separate choices.
+
+Apply the same method to supported documents, scans, media analysis, external-service observations, and configurations. Choose Markdown where it preserves prose well and structured text such as JSON where explicit fields are useful. Prefer consistent ordering and stable identifiers so incidental serialization differences do not dominate history. No universal payload schema or representation format is selected.
+
+Preserve source identity/location, captured version and time, units/types where relevant, extraction method, evidence, and uncertainty. Mark information the extractor omits or cannot interpret. An AI interpretation remains distinct from extracted data and user-confirmed information. Deterministic derived outputs can be regenerated; user corrections, durable relationships, original snapshots, and meaningful history need preservation.
+
+Keep these representations in Umbrella-owned storage rather than placing automatic sidecars in source directories. Search/index permissions and access changes still apply. Extraction/reconciliation protocols, field schemas, and change boundaries remain to be designed and tested.
