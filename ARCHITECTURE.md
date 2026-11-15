@@ -44,6 +44,17 @@ The **shared technical core** stays small: it supports identity, relationships, 
 - An interactive AI workbench (an optional, later-stage idea).
 - Migrating all old tools before useful applications can exist.
 
+## Filesystem-first starting point
+
+Expose selected ordinary directories through a small web interface. Start with browsing and downloading, then add upload, rename/move, editing, and history deliberately. The interface direction and network recommendation live in [UI and deployment](UI-AND-DEPLOYMENT.md). Existing tools should continue to work on the same files without an import into an opaque application store.
+
+The first browse/download slice can use nginx directory listings or simple generated HTML. Write operations need a backend. There is no requirement to introduce a JavaScript framework, PostgreSQL, Nextcloud, a forked file manager, or an always-running AI service just to browse files. PostgreSQL remains the target for future shared structured transactional state; that target does not force the initial file browser to depend on it.
+
+
+A future inventory capability may discover configurations and dotfiles within selected roots, then track chosen files. Observing a change made by an external application does not establish its author or intent. Expose only selected content through the browser; tracking a dotfile does not make `.git` directories or credentials downloadable.
+
+Nextcloud, Filestash, and other existing tools remain possible integrations or implementation candidates, rather than selected foundations. Extending or wrapping an existing tool may be enough; a source fork needs a concrete reason and brings ongoing maintenance.
+
 ## Discovery boundary
 
 An optional adapter advertises capabilities; discovery reads those declarations. Discovery does not establish trust, authenticate identities, grant permission, or execute capabilities. The local JSON/Python proof of concept is experimental, not a stable interoperability standard. It installs no dependencies, imports no plugins, makes no network calls, and writes neither databases nor Git history. See [module requirements and discovery format](docs/specifications/modules.md).

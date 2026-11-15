@@ -18,7 +18,7 @@ Separate at least conceptually:
 
 ## 2. PostgreSQL and current tools
 
-**Accepted Umbrella target direction:** PostgreSQL is the authority for Umbrella's live transactional state and queries. This does **not** mean every existing tool has already migrated to PostgreSQL.
+**Accepted Umbrella target direction:** PostgreSQL is the authority for Umbrella's shared structured transactional state and queries. Ordinary file content remains on the filesystem. The initial directory browser does not need PostgreSQL, and existing applications can retain their own storage.
 
 Existing media/audio analysis work was described as using SQLite; that is a current implementation fact of a separate tool, not a contradiction of Umbrella's later PostgreSQL architecture decision. Database boundaries, schemas, migrations, and multi-app ownership remain open.
 

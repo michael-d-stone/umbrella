@@ -11,8 +11,8 @@ These are placeholders for decisions as the implementation gets real. They are i
 3. **Application ownership:** the detailed boundary between SlutTV browsing/catalog work, SlutOS data collection and analysis, and other applications.
 4. **Persistence topology:** which databases/schemas/processes belong to Umbrella vs. individual apps; migration strategy for existing SQLite-based analyzer data.
 5. **Journal/Git implementation:** specify and review the [journal protocol](docs/specifications/journal.md#required-review-before-implementation) before implementation.
-6. **Private hosting:** Debian or Raspberry Pi 4; VPN product, private DNS, TLS certificate source, authentication, host firewall rules.
-7. **First UI slice:** what simple searchable, readable functionality to ship first, including Near/Touch/Couch testing and per-device settings.
+6. **Private hosting:** check endpoint reachability/CGNAT and choose the host, domain, DNS provider, application authentication, and firewall configuration. [WireGuard + nginx + DNS-01 HTTPS is the current recommendation](UI-AND-DEPLOYMENT.md#5-recommended-vpn-wireguard), not an implemented or finally approved deployment.
+7. **First UI slice:** choose exposed roots and implement the agreed plain HTML directory browser with JetBrains Mono; test iPhone, Near/Touch/Couch modes, and per-device settings. Decide the next useful write/history operation after browsing works.
 
 ## Later, when there is a concrete reason
 

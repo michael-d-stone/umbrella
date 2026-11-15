@@ -18,17 +18,46 @@ Statuses reflect conversation intent, *not* implementation completion.
 | U-011 | **Accepted** | One responsive UI covers different devices and distances. | Near / Touch / Couch modes. |
 | U-012 | **Accepted** | Remember view mode separately per device; user can override. | Independent of screen dimensions. |
 | U-013 | **Agreed direction** | Build the primary UI as a web app. | Local native/helper components remain possible. |
-| U-014 | **Agreed direction** | Private VPN + HTTPS + nginx + application API. | Network/cert/auth details undecided. |
+| U-014 | **Agreed direction** | One private entry point: VPN + HTTPS + nginx, with application routes where needed. | Prefer paths; app authentication and concrete network setup remain open. |
 | U-015 | **Open** | Run server on existing Debian computer or Raspberry Pi 4. | No host chosen. |
 | U-016 | **Proposed later** | Installable PWA/app window for app-like couch experience. | Chromium app-window pattern also available. |
-| U-017 | **Open** | Frontend framework. | Deliberately deferred. |
+| U-017 | **Agreed starting direction** | Plain HTML/CSS directory browser with no required frontend framework. | Future richer interfaces can justify additions. |
 | U-018 | **Open** | Detailed integration API, identity schema, permission design and repo layout. | Keep app independence central. |
 | U-019 | **Proposed later** | All-purpose interactive AI workbench. | Separate from the intended AI relationship-finding and suggestions; implementation ordering remains open. |
 | U-020 | **Accepted; clarified 2026-11-01** | Basic access and control work headlessly and without AI. | Preserves choice alongside the intended screen and AI assistance; [vision](VISION.md). |
 | U-021 | **Accepted** | Prefer FOSS components, open standards, and replaceable dependencies. | License pending; see [policy](CONTRIBUTING.md#license-policy). |
+| U-022 | **Accepted** | Reproducible deployments, supported/pinned versions, user-controlled upgrades. | [Hosting and maintenance](UI-AND-DEPLOYMENT.md#7-hosting-and-maintenance). |
+| U-023 | **Accepted direction — 2026-11-01** | Lowest practical footprint and direct use of ordinary files. | [Filesystem-first architecture](ARCHITECTURE.md#filesystem-first-starting-point); no mandatory workspace suite. |
+| U-024 | **Selected — 2026-11-01** | JetBrains Mono for the initial file-browser interface. | Serve locally; earlier typefaces remain historical exploration. |
+| U-025 | **Clarified — 2026-11-01** | Git is the underlying engine; GitHub and a Git source fork are not required. | [Local history and open protocol work](DATA-AND-HISTORY.md#3-git-and-the-saved-action-journal). |
+| U-026 | **Recommended — 2026-11-01** | Native WireGuard for private access; verify network reachability first. | [VPN recommendation](UI-AND-DEPLOYMENT.md#5-recommended-vpn-wireguard); not yet deployed. |
+| U-027 | **Recommended — 2026-11-01** | nginx HTTPS with automated Let's Encrypt DNS-01 issuance/renewal. | [HTTPS recommendation](UI-AND-DEPLOYMENT.md#6-recommended-https-nginx-and-automated-dns-validation); domain/provider open. |
+| U-028 | **Possible capability — 2026-11-01** | Discover and selectively track configurations/dotfiles. | Scope, attribution, and secret handling remain open. |
 
 ## Conflict resolution / migration notes
 
 Older SlutOS/media-analyzer discussions mentioned **SQLite** as the working store and **PostgreSQL** as a possible future destination. The explicit later Umbrella architecture discussions (2026-10-28) chose PostgreSQL as the **Umbrella target**. This is a temporal distinction; it should not be rewritten as if earlier tools already use PostgreSQL.
 
-Earlier design exploration sometimes used SlutOS and Umbrella interchangeably as the shared connective layer. The more recent architecture differentiates **Umbrella** (common layer) from **StashOS** (media application) and **SlutOS** (observation/pattern application). Precise ownership is still subject to design.
+Earlier design exploration sometimes used SlutOS and Umbrella interchangeably as the shared connective layer. The more recent architecture differentiates **Umbrella's shared technical core** (common layer) from **SlutTV** (media application) and **SlutOS** (data collection, analysis, and recommendations, with earlier observations/pattern context retained). Precise ownership is still subject to design.
+
+## Vision clarification — 2026-11-01
+
+The owner described Umbrella as a home for their whole life: applications, files, documents, spreadsheets, receipts, databases, and other information. AI should automatically notice relationships and offer practical help. A screen should hold what the owner wants and support a sense of containment and co-regulation. Running the system should be simple and standardized, without repeated infrastructure churn.
+
+The initial whole-life clarification established the scope and experience in [VISION.md](VISION.md), preserving application independence and a small technical core. Subsequent starting-interface choices and deployment recommendations are recorded below; models, connectors, and detailed implementation remain open.
+
+## Portability and minimal tools — 2026-11-01
+
+The owner traced the seed to a JDE-to-SAP migration that left dependence on the old application. Records and their meaning/history should outlive individual software. The ERP idea became a lens for running the owner's life flexibly, rather than a commitment to deliver a commercial ERP. The E46 CD burner illustrates small tools that solve useful jobs and can stay useful.
+
+The agreed practical starting direction is now a plain browser directory listing, close to the filesystem, with JetBrains Mono. Nextcloud, Filestash, other file managers, Git bundles, and encrypted Backblaze backups were discussed as possibilities, not selected dependencies. The WireGuard/HTTPS entries are recommendations in response to the owner's hosting question, not owner-confirmed deployments. Configuration inventory is a possible future capability.
+
+## Documentation sources and status labels
+
+The original architecture notes reconstructed conversations from 2026-10-28–30 and three Project sources titled `Responsive view modes.txt`, with earlier SlutOS discussions supplying context on media-analysis tools. That reconstruction was a first pass, not a complete audit of prior conversations, attachments, or repositories. The owner clarified the vision directly on 2026-11-01.
+
+Accepted means an explicitly chosen requirement or direction, not implemented functionality. A direction is an agreed working default; a recommendation is advice awaiting selection; a proposal or possible capability is an idea rather than a requirement; open means no settled decision. Earlier SQLite-based tools remain distinct from the later PostgreSQL target.
+
+## Media application replacement — 2026-11-15
+
+The owner clarified that **SlutTV has replaced StashOS**. Current media-application integration references now use SlutTV. Earlier StashOS discussions remain historical context; this correction does not establish which capabilities SlutTV implements or settle its integration boundary with SlutOS.
