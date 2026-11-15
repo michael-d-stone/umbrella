@@ -16,6 +16,14 @@ The scope is your whole life. SlutTV and SlutOS are starting points, not the lim
 
 “I want my life to feel contained.” That is the feeling the project is meant to create.
 
+## One thing can belong in many parts of your life
+
+You should not have to choose which part of your life a piece of information belongs to. A furnace service receipt can help with spending, maintenance, warranty evidence, contractor history, a tax review, and the history of your house. Put it in once; Umbrella helps make those overlapping contexts useful, wherever the evidence supports them.
+
+The information might arrive as a note, a spreadsheet, a scanned PDF, or an existing application record. You should not have to enter it again for each useful view or convert it to Markdown first. Familiar tools remain your choice.
+
+The owner pictured a big Venn diagram, then proposed that its overlapping circles form the umbrella's canopy: the parts of your life connect to make the umbrella. See [one thing, many contexts](docs/specifications/one-thing-many-contexts.md) for the product explanation, examples, tool-choice principle, and visual concept. These are intended capabilities and a design concept, not implemented features.
+
 ## Notice connections and make life easier
 
 As information arrives from connected sources, AI should help scan it, identify relationships, and offer useful observations without requiring you to track everything manually. It should help you improve in ways that matter to you.
