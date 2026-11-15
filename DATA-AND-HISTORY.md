@@ -55,6 +55,22 @@ ZFS snapshots provide a recovery layer for filesystems/datasets, including relev
 
 **Do not assume** a raw filesystem snapshot of a live database is by itself a complete, tested disaster-recovery plan. Backup consistency, replication/off-machine backups, recovery point expectations, and restore tests are open.
 
+Working repositories, historical archives, and off-site backups have different jobs. Git bundles and storage through Nextcloud were earlier possibilities. **Accepted direction — 2026-11-04:** use ZFS send streams and rclone with the owner's existing Backblaze B2 storage, encrypted before upload. See the [implementation roadmap](ROADMAP.md#planned-encrypted-zfs-backups-to-backblaze-b2).
+
+### Planned backup flow
+
+ZFS snapshot → completed local send-stream file → encryption → rclone upload → B2.
+
+[ZFS send](https://openzfs.github.io/openzfs-docs/man/master/8/zfs-send.8.html) already produces a full or incremental dataset stream; no tar wrapper is needed. A filename ending in .tar.gz does not convert the format. Preserve on-disk compression with compressed sends where compatible; additional compression can be evaluated if useful.
+
+Stage completed streams locally before uploading, allowing the input to be reread after failure. Define staging-space limits. Direct streaming through [rclone rcat](https://rclone.org/commands/rclone_rcat/) remains an alternative if space requires it, but whole-stream retries may require regenerating the stream.
+
+Use [rclone crypt](https://rclone.org/crypt/) for client-side encryption, or evaluate raw sends from already-encrypted ZFS datasets. A raw send does not encrypt an unencrypted dataset. Select and document the mode and keep recovery keys separately accessible; transport encryption alone is insufficient.
+
+Retain a full stream and every incremental dependency needed for each retained recovery point. Record dataset/snapshot identities, stream order and prerequisites, send options, integrity checks, and key references without embedding secrets. Source snapshot/bookmark retention must support future incremental sends. Verify uploads before deleting local staged files. B2 lifecycle rules and backup retention must preserve required restore chains.
+
+Recover by downloading/decrypting the required streams and applying the full stream and dependent incrementals with zfs receive on a compatible ZFS system. Test this in an isolated dataset before relying on the backup; individual-file recovery generally requires receiving the dataset first. The recovery scope must cover files, databases, configuration, Git history, and encryption keys. Database-consistent recovery still needs a coordinated plan. Automated synchronization alone is not a retention policy or a tested backup.
+
 ## 6. Source observations vs. interpretation
 
 Keep human observations, imported facts, and AI/algorithm-derived suggestions distinguishable. Preserve provenance and algorithm/model version where feasible; the user remains the authority on personal interpretations. This is especially important for SlutOS analysis and future suggestions.

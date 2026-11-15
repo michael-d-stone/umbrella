@@ -57,7 +57,30 @@ Earlier notes also described observations, experiences, and personal-improvement
 - User control, provenance, and explicit access boundaries are fundamental.
 - Data may eventually include calendar events, receipts, and other non-media records; do not make the first release depend on integrating every such source.
 
-**Open:** exact StashOS/SlutOS ownership boundaries, cross-app permissions, export and query mechanisms, and AI workflows.
+**Open:** exact SlutTV/SlutOS ownership boundaries, cross-app permissions, export and query mechanisms, and AI workflows.
+
+## Etsy listing changes — local and remote history
+
+**Accepted direction — 2026-11-04; not implemented:** keep local history both for changes requested through Umbrella and for changes observed when reading Etsy again.
+
+Etsy remains authoritative for its live listings. Umbrella deliberately saves timestamped observations and action records locally; fetching an API response alone does not preserve history. Keep listing, variation/offering identifiers, currency, and observation time with the relevant values.
+
+- **Umbrella to Etsy:** preserve the observed baseline, intended change, request outcome, and subsequent read-back. Keep drafts, pending actions, confirmed results, failures, and uncertain outcomes distinguishable.
+- **Etsy to Umbrella:** compare a fresh API observation with the previous saved observation and preserve meaningful differences in local Git history. A first fetch establishes a baseline; unchanged fetches need not create commits. Refreshing a local observation must not trigger a write back to Etsy.
+- **Explain the evidence:** an observed difference means the value changed between observations. It does not establish who changed it, its exact time, or any intermediate changes. A confirmed read-back records what Etsy reported, not proof that no concurrent change occurred.
+- **Handle overlap:** compare current remote values with the baseline before applying a local edit. Surface conflicting edits instead of silently overwriting them. A fresh read alone cannot guarantee an atomic remote update; concurrency protection and API capabilities still need design.
+- **Restore deliberately:** restoring local history does not change the live listing. Applying a historical price to Etsy is a new explicit action against current remote state.
+- **Recover honestly:** a timeout may leave the remote outcome unknown. Reconcile before retrying, and avoid duplicate history or feedback loops between outgoing actions and later observations.
+
+For example, history might say “Requested $20 → $22 through Umbrella; Etsy subsequently reported $22,” or “Etsy now reports $24; our previous observation was $22.” The latter is an observation, not an invented user transaction.
+
+The [journal specification](docs/specifications/journal.md) still governs protocol review before PostgreSQL–Git synchronization. Polling/event support, refresh frequency, field scope, normalization, action identifiers, conflict handling, and recovery are not specified by this decision. The existing Etsy helper should remain independently useful.
+
+## Identifying old scans
+
+**Accepted direction — 2026-11-04; not implemented:** a small independent analysis tool inspects a selected folder, extracts text, and suggests what the scans contain. Umbrella connects the results to file identities, corrections, relationships, and the shared search interface. This capability need not become another large application or be assigned to SlutOS merely because it performs analysis.
+
+Tesseract is the starting OCR candidate for printed text; OCRmyPDF is an option for creating searchable PDF derivatives. OCR reads text, while classification and relationship-finding are separate steps. The [scan-identification workflow](DATA-AND-HISTORY.md#scan-identification-workflow) owns the details, and the [roadmap](ROADMAP.md#planned-identify-old-scans) tracks implementation.
 
 ## Other apps and developers
 

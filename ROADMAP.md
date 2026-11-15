@@ -6,6 +6,23 @@
 
 Build the agreed plain HTML directory browser with JetBrains Mono, close to the filesystem. Add useful write/history actions in small steps. See [interface and private hosting](UI-AND-DEPLOYMENT.md).
 
+## Private Git history
+
+Keep repositories on the owner's server, with cgit providing the simple browser view behind the VPN and HTTPS. Applications such as the Etsy helper contribute meaningful local history while remaining independently useful. See [data and history](DATA-AND-HISTORY.md) and [Etsy history](APPLICATIONS.md#etsy-listing-changes--local-and-remote-history).
+
+## Planned: encrypted ZFS backups to Backblaze B2
+
+**Accepted direction — 2026-11-04.** Use ZFS send streams and rclone with the owner's existing B2 storage.
+
+- [ ] Select datasets and recovery scope: Git repositories, configuration, files, and database recovery requirements.
+- [ ] Produce a full snapshot stream, then incremental streams; stage completed streams locally before upload.
+- [ ] Encrypt before upload and keep recovery keys separately accessible.
+- [ ] Upload with rclone, verify the stored backup, and record stream dependencies and recovery requirements.
+- [ ] Define schedule, staging-space limits, and retention that preserves complete restore chains.
+- [ ] Restore the full stream and incrementals into an isolated test dataset, inspect recovered files/repositories, and document recovery.
+
+ZFS send produces the backup stream itself; no tar wrapper is required. [Backup design notes](DATA-AND-HISTORY.md#5-zfs-and-backup) own compression, encryption, retention, verification, and recovery details. Implementation and scheduling are still pending.
+
 ## Planned: identify old scans
 
 **Accepted direction — 2026-11-04.** A small analysis tool does the work; Umbrella makes the results findable and connected.

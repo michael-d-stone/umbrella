@@ -17,7 +17,7 @@ These are placeholders for decisions as the implementation gets real. They are i
 ## Later, when there is a concrete reason
 
 - Tombstone policy vs. privacy-preserving permanent deletion; restore behavior.
-- Off-host backups, PostgreSQL-consistent backups, restore testing, and ZFS replication.
+- [ZFS-to-B2 backup implementation](ROADMAP.md#planned-encrypted-zfs-backups-to-backblaze-b2): datasets, schedule, staging space, compression/encryption mode, keys, retention, and restore testing. PostgreSQL-consistent recovery still needs design.
 - Local playback interface: browser-native playback vs. mpv and companion process.
 - Video similarity/perceptual hashes and where computation runs.
 - Whisparr connector versus fork (or no dependency).
