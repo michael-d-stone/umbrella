@@ -6,6 +6,16 @@ Status: Requirements plus an experimental discovery format; no stable module pro
 
 An application can be developed and released independently, run standalone, and retain its own storage. It decides which records and capabilities it can expose. No approval, code merger, registry listing, or maintenance by Umbrella is required. A module may be a small adapter beside an existing application rather than a rewrite.
 
+## Shared discovery and reading
+
+**Accepted priority — 2026-11-15; implementation pending:** prioritize reusable source observation, format recognition, readers, record comparison, identity, and history over separate deep integrations for each application. The declaration experiment below is one discovery route; it is not a requirement that every observed application advertise itself or be modified for Umbrella.
+
+A minimal progression within authorized roots is: scan or notice a change, inspect the candidate, recognize a supported format, use an existing reader, compare observations, and connect identified records. Unknown formats or meanings can remain unknown. No new plugin framework or autonomous code execution is implied.
+
+Keep container access separate from record meaning. A SQLite reader can reveal tables and values across many databases, but identifying appointments, recurrence, deletion, and record identity may require schema-specific knowledge. Read a consistent view using supported database mechanisms or exports; a filesystem notification does not identify a changed row or guarantee a completed transaction. Remote databases can enter through supported connections without local filesystem observation.
+
+Prefer shared readers and maintained tools, then small application-specific mappings where needed. Evaluate internal database access against supported exports and APIs by reliability and ongoing upkeep, rather than assuming the lowest storage layer is always simplest. Observation and reading do not authorize writes to source records. Reader selection, schema-change handling, consistent capture, comparison, and identity reconciliation remain design work.
+
 ## Making an existing application compatible
 
 For this experiment, create a UTF-8 `umbrella-module.json` beside your application or in a separate adapter directory:

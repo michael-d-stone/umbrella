@@ -86,6 +86,16 @@ The adapter supplies listings/records, available metadata, and authorized conten
 
 Search/indexing may still need to enumerate and read content; delegated transport does not make remote content searchable automatically. Umbrella can stream authorized content through its backend or use an appropriate source link, so an iPhone browser need not speak NFS/SMB. Credentials stay server-side. Adapter availability, errors, and permissions feed the existing coverage/freshness model.
 
+## Shared discovery and reading first
+
+**Accepted priority — 2026-11-15; not implemented:** put effort into shared discovery, format recognition, reading, record comparison, identity, and history so improvements help across applications. Application-specific integrations should be small additions where shared capabilities fall short. A person should be able to choose a useful calendar or editor without making a deep integration with that application a prerequisite.
+
+Discover information before requiring identification of its application. Within selected, authorized sources, an initial scan or observed filesystem change can lead to recognizing a format, reading its records, and finding useful relationships. A module declaration or application API is not required when accessible data and an available reader are sufficient. Scans establish the initial inventory and reconcile missed changes; filesystem notifications prompt inspection rather than proving what changed or why.
+
+**Umbrella can own what it learns without owning what it observes.** Source applications remain authoritative for their domain records. Umbrella preserves its observations, provenance, identity mappings, user corrections, and relationships in its own storage. Preserving those connections across application replacement requires deliberate identity reconciliation; it is not automatic merely because files remain accessible.
+
+Lowest practical sophistication means the least useful machinery and ongoing burden. Reuse existing readers and standard formats. Recognizing a database container does not establish the meaning of its tables; an undocumented internal schema can require more maintenance than a supported export or API. Shared reading still needs maintenance and does not imply automatic support for arbitrary applications. See the [reading guidance](docs/specifications/modules.md#shared-discovery-and-reading) and [calendar example](docs/specifications/one-thing-many-contexts.md#calendar-discovery-from-files-to-records).
+
 ## Discovery boundary
 
 An optional adapter advertises capabilities; discovery reads those declarations. Discovery does not establish trust, authenticate identities, grant permission, or execute capabilities. The local JSON/Python proof of concept is experimental, not a stable interoperability standard. It installs no dependencies, imports no plugins, makes no network calls, and writes neither databases nor Git history. See [module requirements and discovery format](docs/specifications/modules.md).

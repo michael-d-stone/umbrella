@@ -103,6 +103,28 @@ Umbrella retains its commitments to user control, portable information, simplici
 
 For the owner, Google apps and Markdown are current everyday tools. Earlier discussion also established local spreadsheet exports and text extraction for history and analysis. Both belong in the picture: familiar tools for working, portable sources and representations for keeping information useful.
 
+## Calendar discovery: from files to records
+
+**Owner clarification — 2026-11-15; illustrative, not implemented.** Choose a calendar for how well it serves you. Umbrella should invest in reusable ways to understand its accessible information, rather than requiring a bespoke connection to each calendar application.
+
+For a calendar storing ordinary calendar files, a scan or filesystem change can lead to recognizing calendar data and reading events with an existing parser. Umbrella can discover that information before knowing which application created it.
+
+For a calendar using SQLite, the progression has another layer:
+
+| Observation | Supported next step |
+| --- | --- |
+| A file appeared or changed | Inspect it through an authorized, consistent read. |
+| It is a SQLite database | Use an existing reader to inspect its structure. |
+| Tables and columns are available | Apply supported schema knowledge, if available. |
+| Records are understood as appointments | Extract source identities and event information. |
+| A comparison shows an appointment changed | Update Umbrella's observation and related understanding. |
+
+Recognizing SQLite alone does not explain what its records mean. A file change does not reveal which appointment changed. Unsupported structures remain unknown until a suitable reader or mapping exists; a supported export or API may be simpler than reading private tables.
+
+The appointment remains in its source calendar. Umbrella can connect it to a confirmation email, contractor, furnace, and eventual invoice without requiring another appointment entry for each context. Umbrella keeps the evidence and relationships it learns; editing an appointment remains a separate supported operation. Changing calendar interfaces may leave the source identity intact, while migrating records requires deliberate reconciliation to preserve those connections.
+
+This example clarifies the [shared discovery priority](../../ARCHITECTURE.md#shared-discovery-and-reading-first), not a selected calendar, database schema, or integration protocol.
+
 ## Names and language explored
 
 The conversation tried “Information Multiplicity,” “Information completion,” propagation, Tetris filling gaps, and finally the Venn diagram. No formal technological principle name was settled. Do not treat the assistant's earlier naming suggestions as adopted terminology.

@@ -1,6 +1,6 @@
 # Umbrella — Decision Register
 
-**Updated:** 2026-11-14 (automatic capture, Git/Borg history, and ZFS checkpoint direction recorded; protocols remain open)
+**Updated:** 2026-11-15 (shared discovery and reading priority recorded; protocols remain open)
 
 Statuses reflect accepted requirements and conversation direction, *not* implementation completion. Accepted architecture may still require a specified and reviewed protocol. The [foundational decision](docs/decisions/0001-foundational-architecture.md) records rationale and consequences; subject documents and specifications own the details.
 
@@ -47,6 +47,7 @@ Statuses reflect accepted requirements and conversation direction, *not* impleme
 | U-039 | **Accepted direction — 2026-11-14** | Capture history automatically for covered changes, including edits made outside Umbrella. | Shared detection/capture capability; coverage, exclusions, baselines, revision boundaries, and attribution remain open. |
 | U-040 | **Accepted direction — 2026-11-14** | Combine Git logical/text history with Borg binary revisions. | Exact references, retention, durability, and recovery protocol pending; [decision record](docs/decisions/0002-automatic-history-and-checkpoints.md). |
 | U-041 | **Accepted direction — 2026-11-14** | Periodically checkpoint completed history with coordinated ZFS snapshots; retain journal recovery between checkpoints. | Gate writers and maintenance; optional source snapshots stabilize input; database/cross-store recovery still open. |
+| U-042 | **Accepted priority — 2026-11-15** | Invest in shared discovery and reading before deep application-specific integrations; discover accessible information without requiring application declarations. | [Architecture](ARCHITECTURE.md#shared-discovery-and-reading-first) and [reading guidance](docs/specifications/modules.md#shared-discovery-and-reading); source authority remains separate from Umbrella observations and relationships; not implemented. |
 
 ## Conflict resolution / migration notes
 
