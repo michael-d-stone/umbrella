@@ -1,0 +1,29 @@
+[
+  {
+    "task_id": "01a1d0df-55f2-7f00-8393-d6cc3f4b3ad8",
+    "title": "main",
+    "source": "/home/michael/.codex/sessions/2026/11/12/rollout-2026-11-12T11-47-39-01a1d0df-55f2-7f00-8393-d6cc3f4b3ad8.jsonl",
+    "export": "2026-11-12-main.md",
+    "messages": 80,
+    "source_sha256": "5a3ad66191065b029067d436892e55e0f8c23a63dd7b96189476cd9081c67fac",
+    "export_sha256": "864e369192ceeb85374f5de319ec098c5bdf370bbc9afeafd3bd8e15bf6585e6"
+  },
+  {
+    "task_id": "01a1d8a4-9bde-73e1-ad5e-0a273e1a57c2",
+    "title": "Brainstorm names for torrent daemon",
+    "source": "/home/michael/.codex/sessions/2026/11/14/rollout-2026-11-14T00-00-29-01a1d8a4-9bde-73e1-ad5e-0a273e1a57c2.jsonl",
+    "export": "2026-11-14-brainstorm-names-for-torrent-daemon.md",
+    "messages": 10,
+    "source_sha256": "32ce2445804bb65fe79f2f5f368f984c884167dbf5a9854164d4194ebd5b5dfa",
+    "export_sha256": "8a58d906574f8c8f406f3df354ec78919b01f0ad3cdacf45d666421ec6c502b3"
+  },
+  {
+    "task_id": "01a1e581-6fd5-78c3-b777-0ac70fa76efc",
+    "title": "Define Spool\u2019s Engine Boundary",
+    "source": "/home/michael/.codex/sessions/2026/11/16/rollout-2026-11-16T11-57-07-01a1e581-6fd5-78c3-b777-0ac70fa76efc.jsonl",
+    "export": "2026-11-16-define-spool-s-engine-boundary.md",
+    "messages": 50,
+    "source_sha256": "6a303f6fa1326fbbf620c9d312f9f4409a9184039342cc300445f16c42989843",
+    "export_sha256": "58e5794e8f293550672f82cb084c14ad2d15632ff31cb64411f8b52688bbb06e"
+  }
+]
