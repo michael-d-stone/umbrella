@@ -1,10 +1,73 @@
 # Umbrella Roadmap
 
-**Updated:** 2026-11-14. Planned capabilities, not deployed software.
+**Updated:** 2026-11-19. This is an outcome-based roadmap, not a delivery schedule.
 
-## Starting point
+## Where things stand
 
-Build the agreed plain HTML directory browser with JetBrains Mono, close to the filesystem. Add useful write/history actions in small steps. See [interface and private hosting](UI-AND-DEPLOYMENT.md).
+This repository contains design documents and a small application-discovery experiment. The browser, shared search, history, backups, and connected experience below are planned, not deployed. The milestones describe a main path toward the [vision](VISION.md); the tracks that follow can advance independently when useful. Their order is a planning guide, not a requirement to finish every track before starting the next milestone.
+
+## Main milestones
+
+### 1. A private place to browse files
+
+**Outcome:** Open one private address and browse and download selected ordinary files from a phone, desk, or couch.
+
+**Complete when:**
+
+- Selected roots can be browsed through a simple HTML directory listing with locally served JetBrains Mono and a fallback, without requiring JavaScript or AI. Sensitive directories and credentials are not exposed.
+- Private HTTPS access works from the intended devices over a VPN, with backend access restricted and a documented, repeatable setup. The host, network reachability, domain, authentication, and firewall choices are resolved for that installation.
+- iPhone access and Near, Touch, and Couch modes are tested; the selected mode can be overridden and remembered per device.
+
+See [interface and private hosting](UI-AND-DEPLOYMENT.md). This slice does not require PostgreSQL. The next useful write operation remains a decision to make after browsing works.
+
+### 2. Useful file actions and recovery
+
+**Outcome:** Perform a chosen everyday file operation through Umbrella and recover from mistakes with a clear account of what can be restored.
+
+**Complete when:**
+
+- The next operation is selected from actual use, implemented with explicit permissions, and tested for expected failures; its scope and recovery limits are visible to the user.
+- A baseline and tested restoration exist for the content claimed to have history. The history design distinguishes known actions from observed external changes and does not promise revisions outside its coverage.
+- Before PostgreSQL–Git synchronization is implemented, the [journal protocol](docs/specifications/journal.md#required-review-before-implementation) is specified and reviewed, including durability, retries, reconciliation, and recovery. The automatic-history track supplies coordinated history and checkpoints as that capability is introduced.
+- A tested backup and recovery procedure covers the data this milestone asks the owner to rely on; a local history checkpoint alone is not an off-site backup. The backup track supplies the planned off-site recovery path.
+
+### 3. Find things across selected storage
+
+**Outcome:** Search selected local and mounted sources without moving the files or scattering Umbrella metadata through them.
+
+**Complete when:**
+
+- Selected read-only roots can be registered and searched, with source identity separate from location and Umbrella metadata stored centrally.
+- Results show source coverage, freshness, and availability. A disconnected source is not treated as deleted, and access permissions are checked when content is served.
+- Reconciliation and recovery from changes, outages, remounts, and permission changes are tested; derived indexes can be rebuilt without losing durable corrections or relationships.
+
+The [storage-location track](#planned-search-across-storage-locations) defines the adapter work. Start with operating-system mounts; API connectors are added when useful.
+
+### 4. Connect applications and contexts
+
+**Outcome:** Use information from independent applications and files together, so one thing can be useful in more than one part of life without repeated entry.
+
+**Complete when:**
+
+- A useful workflow connects SlutTV and SlutOS through a shared referent, while each remains independently useful and retains ownership of its own data.
+- Identity, relationships, provenance, and access are defined for the participating sources, including how connections survive changes in source location or application. Resolve the necessary [identity](docs/specifications/identity.md) and [module](docs/specifications/modules.md) questions for this workflow.
+- A person can find a connected item and understand the source and evidence for its relationships; durable corrections and relationships survive rebuilding derived indexes.
+
+The exact application boundaries and integration mechanisms remain open. The [representation track](#planned-consistent-representations-for-analysis) can supply reusable reading and comparison work as sources need it.
+
+### 5. Offer useful, evidence-backed help
+
+**Outcome:** Umbrella helps notice a connection or suggests a practical improvement relevant to the owner's life, with enough context to judge it.
+
+**Complete when:**
+
+- At least one useful suggestion is grounded in connected source information and presents supporting evidence and uncertainty. Observations, generated suggestions, and user-confirmed information remain distinguishable.
+- The user can review and correct the result, and corrections persist across reanalysis. The sources, consent and access boundaries, and chosen analysis tools are explicit for the workflow.
+- Basic access and control remain usable without AI. Model choice and the division of analysis work among applications are decided for the chosen use case rather than assumed in advance.
+
+## Parallel tracks
+
+These tracks retain the accepted directions and outstanding work behind the milestones. Backup and recovery can start immediately; scans, office files, and representations can provide useful results as the necessary source access and search capabilities become available.
 
 ## Private Git history
 
