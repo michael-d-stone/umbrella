@@ -1,10 +1,14 @@
 # Umbrella — Interface and Private Hosting
 
-**Updated:** 2026-11-01. Interface choices below are agreed direction; the named VPN/HTTPS setup is a recommendation, not a deployed system.
+**Updated:** 2026-11-20. Interface choices below are agreed direction; the named VPN/HTTPS setup is a recommendation, not a deployed system.
 
 ## 1. Start with files and HTML
 
 **Agreed direction:** the lowest practical footprint, the highest useful return, and a direct connection to the filesystem. Begin with an ordinary browser directory listing inspired by a Debian CD mirror. Use real files and folders, simple HTML, and a little CSS. Browsing should work without a JavaScript framework or an AI service.
+
+The initial read-only listing follows the names-only simplicity of a plain `ls`: show the current directory, a `../` link to its parent within the exposed roots, and entries by name, with `/` marking directories. Selecting a directory opens its listing; selecting a file opens or downloads it. Omit dates, sizes, sorting controls, and other enhancements until they prove useful. Near, Touch, and Couch modes use the same layout with different text sizes and spacing.
+
+Develop against configurable sample roots and select real roots during deployment. Browsing stays within selected roots; inaccessible folders should be reported clearly. Uploads, editing, history, and search are later capabilities.
 
 nginx can generate a basic [HTML directory listing](https://nginx.org/en/docs/http/ngx_http_autoindex_module.html). A custom server-rendered listing can add the desired typography and controls. Raw autoindex alone does not implement uploads, editing, history, or application permissions; those require additional code.
 

@@ -31,6 +31,16 @@ Use Library's ebook collection as the next domain test for shared evidence. Revi
 
 See [interface and private hosting](UI-AND-DEPLOYMENT.md). This slice does not require PostgreSQL. The next useful write operation remains a decision to make after browsing works.
 
+**Steps toward the outcome:**
+
+1. **Browsing experience agreed.** Use a names-only directory listing with parent navigation, file access, and the same simple layout across Near, Touch, and Couch modes. See [the interface direction](UI-AND-DEPLOYMENT.md#1-start-with-files-and-html); review it with representative sample folders during development.
+2. **Browse configured roots locally.** Browse and download files from selected sample roots through a read-only, plain HTML interface with JetBrains Mono and a fallback. Show inaccessible folders clearly, without requiring a JavaScript framework or AI service.
+3. **Verify everyday use.** Test navigation and downloads on desktop and iPhone, including manually selectable modes remembered per device. Verify that access stays within configured roots and does not expose sensitive directories or credentials.
+4. **Prepare private hosting.** Select the host and actual roots; check network reachability and decide the VPN, HTTPS, authentication, and firewall setup for the installation. The options in the interface and hosting document remain recommendations until chosen.
+5. **Launch and maintain.** Verify private-address access from intended devices and confirm exposure boundaries. Document reproducible setup, upgrades, and rollback; use experience with the browser to choose the next useful file operation.
+
+Uploads, editing, history, and search are later work. The first steps use sample folders; selecting real roots is part of deployment.
+
 ### 2. Useful file actions and recovery
 
 **Outcome:** Perform a chosen everyday file operation through Umbrella and recover from mistakes with a clear account of what can be restored.

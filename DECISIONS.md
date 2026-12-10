@@ -22,7 +22,7 @@ Statuses reflect accepted requirements and conversation direction, *not* impleme
 | U-014 | **Agreed direction** | One private entry point: VPN + HTTPS + nginx, with application routes where needed. | Prefer paths; app authentication and concrete network setup remain open. |
 | U-015 | **Open** | Run server on existing Debian computer or Raspberry Pi 4. | No host chosen. |
 | U-016 | **Proposed later** | Installable PWA/app window for app-like couch experience. | Chromium app-window pattern also available. |
-| U-017 | **Agreed starting direction** | Plain HTML/CSS directory browser with no required frontend framework. | Future richer interfaces can justify additions. |
+| U-017 | **Agreed starting direction; clarified 2026-11-20** | Plain HTML/CSS directory browser with no required frontend framework. | Start with names only, parent navigation, and directory markers; see [interface](UI-AND-DEPLOYMENT.md#1-start-with-files-and-html). Future additions can justify themselves. |
 | U-018 | **Open** | Detailed integration API, identity schema, permission design and repo layout. | Keep app independence central. |
 | U-019 | **Proposed later** | All-purpose interactive AI workbench. | Separate from the intended AI relationship-finding and suggestions; implementation ordering remains open. |
 | U-020 | **Accepted; clarified 2026-11-01** | Basic access and control work headlessly and without AI. | Preserves choice alongside the intended screen and AI assistance; [vision](VISION.md). |
