@@ -1,8 +1,10 @@
 # Durable journal
 
-Status: Accepted architectural requirement; protocol unresolved and not yet reviewed; implementation pending.
+Status: Accepted for covered file actions. Protocol review and implementation are pending.
 
-The journal must coordinate PostgreSQL transactional structured data and Git history. Each meaningful saved user action must correspond to one Git commit. Logical history must preserve revisions, tombstones, and restorations. Borg preserves binary revision contents referenced by Git. ZFS snapshots add recovery options but do not replace this coordination.
+The file journal coordinates covered save operations and Git history, with one commit per meaningful covered save action. Logical history preserves revisions, tombstones, and restorations. Borg preserves binary revision contents referenced by Git. ZFS snapshots provide recovery checkpoints.
+
+The December 10 catalog-history decision uses attributable PostgreSQL revisions for catalog actions. This journal's Git commit and review requirements apply to the covered file-history workflow. See [U-007 and U-008](../../DECISIONS.md).
 
 ## Agreed direction — 2026-11-14
 

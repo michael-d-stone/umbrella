@@ -20,7 +20,7 @@ See the [identity specification](docs/specifications/identity.md) for unresolved
 
 ## 2. PostgreSQL and current tools
 
-**Accepted Umbrella target direction:** PostgreSQL is the authority for Umbrella's shared structured transactional state and queries. Ordinary file content remains on the filesystem. The initial directory browser does not need PostgreSQL, and existing applications can retain their own storage.
+**Accepted Umbrella target direction:** PostgreSQL 16 holds new structured transactional state and catalog revisions. Roundtrip exercises this in an opt-in database. Ordinary file content remains on the filesystem. The directory browser works independently, and existing applications can retain their own storage.
 
 Existing media/audio analysis work was described as using SQLite; that is a current implementation fact of a separate tool, not a contradiction of Umbrella's later PostgreSQL architecture decision. Database boundaries, schemas, migrations, and multi-app ownership remain open.
 
@@ -28,7 +28,7 @@ Do **not** expose PostgreSQL directly to browser clients. Umbrella/backend servi
 
 ## 3. Git and the saved-action journal
 
-**Accepted architectural requirement (2026-10-28; protocol unresolved, implementation pending):** one meaningful saved action corresponds to one logical Git commit so history can be inspected and reconstructed at the level of user actions, not only as opaque database rows.
+**File-history direction:** one meaningful covered file action corresponds to one logical Git commit, subject to the journal protocol review. Catalog corrections and reversions use attributable PostgreSQL revisions. See the December 10 decision in the [decision register](DECISIONS.md).
 
 Git is the underlying local version-control engine. GitHub is not required, and commits are not automatically published anywhere. Users should see Save, History, Compare, and Restore; Umbrella can call ordinary Git without forking it merely to change the interface vocabulary. Repository layout and local versus remote storage remain design choices.
 

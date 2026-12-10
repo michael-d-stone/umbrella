@@ -10,7 +10,7 @@ The **shared technical core** stays small: it supports identity, relationships, 
 
 ## Guiding decisions (accepted)
 
-1. **Personal usefulness first:** begin with a lightweight browser view of real files; SlutTV and SlutOS remain key applications to connect. Let useful work drive the common foundation.
+1. **Personal usefulness first:** use the Roundtrip evidence pilot and one reviewed SlutTV reference to drive the shared data foundation. Advance the lightweight file browser in parallel.
 2. **Universal identity, not universal schema:** Umbrella assigns or recognizes stable, addressable `umbrellaID`s. It does not dictate how every kind of record must be modeled internally.
 3. **Applications are independently useful:** other developers can build compatible software without needing permission from Umbrella's author or modifications to its core.
 4. **Sharing is optional:** an application can operate standalone or within a silo; Umbrella participation should not require publishing every piece of its data to every other app.

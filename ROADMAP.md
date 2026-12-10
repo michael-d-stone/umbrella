@@ -1,12 +1,21 @@
 # Umbrella Roadmap
 
-**Updated:** 2026-11-19. This is an outcome-based roadmap, not a delivery schedule.
+**Updated:** 2026-12-10. Milestones advance when their acceptance checks pass.
 
 ## Where things stand
 
-This repository contains design documents and a small application-discovery experiment. The browser, shared search, history, backups, and connected experience below are planned, not deployed. The milestones describe a main path toward the [vision](VISION.md); the tracks that follow can advance independently when useful. Their order is a planning guide, not a requirement to finish every track before starting the next milestone.
+This repository contains design documents and a small application-discovery experiment. The first delivery path is the Roundtrip pilot. The file, discovery, and recovery work below advances independently toward the [vision](VISION.md).
 
-## Main milestones
+## Roundtrip and shared evidence milestones
+
+1. **Explain a title from the terminal.** The opt-in PostgreSQL 16 pilot imports a reviewed saved page, preserves eligible evidence bytes, and exposes citations, conflicting claims, and reversible title revisions. The PostgreSQL suite and an isolated backup-and-restore drill passed against generated data. Acceptance with a reviewed saved publisher page is pending. See the Roundtrip checkout's `PILOT.md` for setup and recovery.
+2. **Connect one reviewed Roundtrip record to SlutTV.** A versioned read-only SQL view exposes the app identifiers and the citation behind each reviewed link. A link from SlutTV's CLI against its synthetic catalog and the analytics role both passed validation. A reviewed link from the owner's catalog is pending.
+3. **Try the standalone workflow interactively.** The pilot includes Textual and a responsive web interface for finding scenes, tracking intent and possession, and reading evidence. Both use the CLI's validated operations. The Textual workflow and Chromium at desktop and phone sizes passed fixture tests on December 10. A physical iPhone check remains a release gate.
+4. **Delegate one permitted download to Spool.** Start when Spool's content-download service can accept a durable submission and return a verified output manifest. Require restart recovery and explicit import acknowledgement. Manual acquisition continues through Roundtrip.
+
+Use Library's ebook collection as the next domain test for shared evidence. Revisit production database topology after a second app and a restore drill. Each existing app gets a trial import and tested rollback before its separately authorized cutover.
+
+## File, discovery, and whole-life milestones
 
 ### 1. A private place to browse files
 

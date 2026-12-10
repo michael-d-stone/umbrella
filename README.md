@@ -40,7 +40,7 @@ SlutTV and SlutOS are key applications to connect: SlutTV provides the media exp
 
 ## What exists today
 
-This repository contains design documents and a small experiment that finds application declarations. It does not yet bring your life together or provide the AI assistance described above.
+This repository contains design documents, a read-only file preview, and an experiment that finds application declarations. Roundtrip hosts the PostgreSQL evidence pilot. See the [roadmap](ROADMAP.md) for release status and remaining acceptance checks.
 
 To try the experiment, see [the discovery README](poc/README.md). No third-party packages or database are needed.
 

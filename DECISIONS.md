@@ -1,19 +1,19 @@
 # Umbrella — Decision Register
 
-**Updated:** 2026-11-15 (shared discovery and reading priority recorded; protocols remain open)
+**Updated:** 2026-12-10 (Roundtrip pilot and catalog history recorded)
 
 Statuses reflect accepted requirements and conversation direction, *not* implementation completion. Accepted architecture may still require a specified and reviewed protocol. The [foundational decision](docs/decisions/0001-foundational-architecture.md) records rationale and consequences; subject documents and specifications own the details.
 
 | ID | Status | Decision / direction | Notes |
 | --- | --- | --- | --- |
 | U-001 | **Accepted; clarified 2026-11-01** | A small shared technical core supports the broader whole-life experience. | Connected apps keep their independence; see [vision](VISION.md). |
-| U-002 | **Accepted; clarified 2026-11-01** | Build for personal usefulness; begin with the minimal file browser and connect useful applications. | SlutTV and SlutOS remain key integration targets. |
+| U-002 | **Accepted; updated 2026-12-10** | Deliver Roundtrip evidence first and connect SlutTV next. Continue the minimal private file browser as a parallel track. | See the [roadmap](ROADMAP.md). |
 | U-003 | **Accepted** | Independently developed apps can integrate without asking for core changes. | Optional standalone / siloed operation. |
 | U-004 | **Accepted** | Stable `umbrellaID`s enable cross-domain references. | Not a universal domain schema; exact ID design open. |
 | U-005 | **Accepted** | Relationships and provenance persist across application domains. | Edge schema / permissions open. |
-| U-006 | **Accepted target** | Umbrella's live transactional authority is PostgreSQL. | Existing media-analysis SQLite need not be migrated immediately. |
-| U-007 | **Accepted architecture** | One meaningful saved action maps to one logical Git commit. | Journal protocol not implemented/designed in detail. |
-| U-008 | **Accepted architecture** | Durable journal/outbox coordinates Postgres actions and Git history. | Atomicity/retry/reconciliation still open. |
+| U-006 | **Accepted target; updated 2026-12-10** | Use PostgreSQL 16 for new structured state and catalog revisions. | Current databases enter the target topology through deliberate app-by-app migrations. |
+| U-007 | **Superseded for catalog actions 2026-12-10** | Catalog saves create attributable PostgreSQL revisions. The earlier Git-per-action rule remains part of the file-history design where applicable. | Git retains source, documentation, and schema migrations. |
+| U-008 | **Accepted for file history** | A durable journal coordinates covered file actions and Git/Borg history. | The recovery protocol remains subject to [review](docs/specifications/journal.md). |
 | U-009 | **Accepted architecture** | Deletion/lifecycle history uses tombstones where appropriate. | Hard-delete/privacy rules open. |
 | U-010 | **Accepted** | ZFS snapshots are a supplementary recovery layer. | Backups and tested restores still required. |
 | U-011 | **Accepted** | One responsive UI covers different devices and distances. | Near / Touch / Couch modes. |
@@ -48,6 +48,8 @@ Statuses reflect accepted requirements and conversation direction, *not* impleme
 | U-040 | **Accepted direction — 2026-11-14** | Combine Git logical/text history with Borg binary revisions. | Exact references, retention, durability, and recovery protocol pending; [decision record](docs/decisions/0002-automatic-history-and-checkpoints.md). |
 | U-041 | **Accepted direction — 2026-11-14** | Periodically checkpoint completed history with coordinated ZFS snapshots; retain journal recovery between checkpoints. | Gate writers and maintenance; optional source snapshots stabilize input; database/cross-store recovery still open. |
 | U-042 | **Accepted priority — 2026-11-15** | Invest in shared discovery and reading before deep application-specific integrations; discover accessible information without requiring application declarations. | [Architecture](ARCHITECTURE.md#shared-discovery-and-reading-first) and [reading guidance](docs/specifications/modules.md#shared-discovery-and-reading); source authority remains separate from Umbrella observations and relationships; not implemented. |
+| U-043 | **Accepted direction — 2026-12-10** | Build complete domain operations and CLI first. Prefer Textual for interactive terminal use and use a responsive web counterpart where phone interaction is required. | Roundtrip is the initial terminal and responsive web pilot. |
+| U-044 | **Accepted direction — 2026-12-10** | Roundtrip tracks catalog knowledge, wanted intent, monitoring, and possession independently. Spool owns execution for delegated jobs. | Spool delivery, production schema topology, and any consolidation remain separate design work. |
 
 ## Conflict resolution / migration notes
 
