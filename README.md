@@ -12,7 +12,7 @@ The goal is to make daily life easier and help you improve in ways that matter t
 
 A simple browser view of ordinary files and folders, like a plain download-mirror directory listing, using **JetBrains Mono**. Keep the footprint low and the connection to the filesystem direct. Files can stay on local disks, NFS/SMB shares, or supported connected services; Umbrella keeps its metadata in its own storage instead of scattering .Umbrella folders through yours. Add upload, editing, history, and restore in small steps. Indexing and AI can help make sense of fifteen years of material scattered across different places.
 
-Open one private address over a VPN. Git can provide history behind ordinary actions such as Save and Restore; using it does not require GitHub. See [the interface and hosting plan](UI-AND-DEPLOYMENT.md) for the agreed direction and VPN/HTTPS recommendation. This starting point is not implemented yet.
+Open one private address over a VPN. Git can provide history behind ordinary actions such as Save and Restore. A [loopback preview](poc/README.md#read-only-file-browser) supports browsing and downloads from selected roots. See [the interface and hosting plan](UI-AND-DEPLOYMENT.md) for the private HTTPS deployment.
 
 ## What using it should feel like
 

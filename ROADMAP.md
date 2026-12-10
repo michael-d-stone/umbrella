@@ -12,6 +12,8 @@ This repository contains design documents and a small application-discovery expe
 
 **Outcome:** Open one private address and browse and download selected ordinary files from a phone, desk, or couch.
 
+**Current status:** The loopback preview passed fixture tests for named roots, downloads, and persistent view modes at desktop and phone widths. Private HTTPS and physical-device verification remain deployment steps. See the [preview instructions](poc/README.md#read-only-file-browser).
+
 **Complete when:**
 
 - Selected roots can be browsed through a simple HTML directory listing with locally served JetBrains Mono and a fallback, without requiring JavaScript or AI. Sensitive directories and credentials are not exposed.
