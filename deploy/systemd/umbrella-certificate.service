@@ -1,0 +1,10 @@
+[Unit]
+Description=Renew the Umbrella HTTPS certificate
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+EnvironmentFile=/etc/sluttv/porkbun.env
+ExecStart=/usr/local/bin/lego --server https://acme-v02.api.letsencrypt.org/directory --path /var/lib/umbrella-acme --email ${SLUTTV_ACME_EMAIL} --dns porkbun --domains umbrella.allmyshit.org renew --days 30 --renew-hook "/usr/bin/systemctl reload nginx.service"
