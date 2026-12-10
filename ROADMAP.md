@@ -90,6 +90,15 @@ The exact application boundaries and integration mechanisms remain open. The [re
 
 These tracks retain the accepted directions and outstanding work behind the milestones. Backup and recovery can start immediately; scans, office files, and representations can provide useful results as the necessary source access and search capabilities become available.
 
+### Visible demonstrations of shared learning
+
+These are intended outcomes, not implemented capabilities. Each should produce something the owner can inspect and use while advancing the milestones above.
+
+- **Own a spreadsheet:** edit a Git-readable representation, inspect a meaningful change, and open the rebuilt workbook. Compare formulas, links, formatting, and other features; solve round-trip gaps against real examples.
+- **Connect related media:** show related files with the evidence for their connection and a way to confirm or correct it. Distinguish a similarity suggestion from known edit history.
+- **Share a discovery:** show an observation from one independent tool becoming useful in another context, with its source and any owner correction visible.
+- **Keep control:** demonstrate exporting or using originals and learned information independently of a particular application or cloud service. Google and other services can hold copies or support reviewed exchange.
+
 ## Private Git history
 
 Keep repositories on the owner's server, with cgit providing the simple browser view behind the VPN and HTTPS. Applications such as the Etsy helper contribute meaningful local history while remaining independently useful. See [data and history](DATA-AND-HISTORY.md) and [Etsy history](APPLICATIONS.md#etsy-listing-changes--local-and-remote-history).
