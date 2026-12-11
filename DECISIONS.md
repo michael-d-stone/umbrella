@@ -1,6 +1,6 @@
 # Umbrella — Decision Register
 
-**Updated:** 2026-12-10 (Roundtrip pilot and catalog history recorded)
+**Updated:** 2026-12-10 (operational sovereignty and retrospective checkpoint recorded)
 
 Statuses reflect accepted requirements and conversation direction, *not* implementation completion. Accepted architecture may still require a specified and reviewed protocol. The [foundational decision](docs/decisions/0001-foundational-architecture.md) records rationale and consequences; subject documents and specifications own the details.
 
@@ -50,6 +50,9 @@ Statuses reflect accepted requirements and conversation direction, *not* impleme
 | U-042 | **Accepted priority — 2026-11-15** | Invest in shared discovery and reading before deep application-specific integrations; discover accessible information without requiring application declarations. | [Architecture](ARCHITECTURE.md#shared-discovery-and-reading-first) and [reading guidance](docs/specifications/modules.md#shared-discovery-and-reading); source authority remains separate from Umbrella observations and relationships; not implemented. |
 | U-043 | **Accepted direction — 2026-12-10** | Build complete domain operations and CLI first. Prefer Textual for interactive terminal use and use a responsive web counterpart where phone interaction is required. | Roundtrip is the initial terminal and responsive web pilot. |
 | U-044 | **Accepted direction — 2026-12-10** | Roundtrip tracks catalog knowledge, wanted intent, monitoring, and possession independently. Spool owns execution for delegated jobs. | Spool delivery, production schema topology, and any consolidation remain separate design work. |
+| U-045 | **Accepted — 2026-12-10** | Operational sovereignty is foundational. A feature is done when it works, is verified and documented, and the owner can operate and maintain it independently. | [Documentation and completion](UMBRELLA.md#documentation-and-completion). |
+| U-046 | **Accepted direction — 2026-12-10** | Umbrella should become the authoritative shared administrative layer, informed by live inspection. | Commands are proposals. App-specific procedures stay with the app. See [central administration](UMBRELLA.md#central-administration). |
+| U-047 | **Accepted priority — 2026-12-10** | Audit existing software, infrastructure and recovery before commissioning substantial new functionality. | Inventory the whole ecosystem and verify active systems first. |
 
 ## Conflict resolution / migration notes
 

@@ -46,6 +46,7 @@ To try the experiment, see [the discovery README](poc/README.md). No third-party
 
 ## Read more
 
+- [Engineering philosophy](UMBRELLA.md) records Umbrella's governing principles and definition of done.
 - [Vision](VISION.md): what Umbrella is for and the experience it should create.
 - [One thing, many contexts](docs/specifications/one-thing-many-contexts.md): enter information once, use it across your life; the Venn canopy concept.
 - [Applications](APPLICATIONS.md): SlutTV, SlutOS, and the things to connect.
