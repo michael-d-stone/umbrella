@@ -4,7 +4,24 @@
 
 ## Where things stand
 
-This repository contains design documents and a small application-discovery experiment. The first delivery path is the Roundtrip pilot. The file, discovery, and recovery work below advances independently toward the [vision](VISION.md).
+This repository contains design documents, a read-only browser preview, and a small application-discovery experiment. Roundtrip is the first evidence pilot. The operations checkpoint takes priority before substantial new functionality.
+
+## Operations and documentation checkpoint
+
+Six of eight audit items recorded. Application verification and backup and recovery still require sign-off.
+
+| # | Item | Status | Evidence or remaining check |
+|---|---|---|---|
+| 1 | Inventory existing Umbrella repositories | Recorded | Known repositories, prototypes, and unresolved source locations are in the local audit. |
+| 2 | Determine what has been implemented | Recorded | The inventory records source, fixture, and deployment evidence. |
+| 3 | Identify missing operational documentation | Recorded | Documentation gaps have an app owner and a next check. |
+| 4 | Document and verify existing applications | Open | App runbooks and fixture results are available. Owner walkthroughs and device checks remain open. |
+| 5 | Inventory shared infrastructure | Recorded | The local audit records services, networking, storage, and databases. |
+| 6 | Identify undocumented dependencies | Recorded | The local audit records discovered dependencies and outstanding checks. |
+| 7 | Establish backup and recovery procedures | Open | Isolated restore exercises passed. Active-system recovery acceptance remains open. |
+| 8 | Prepare for PostgreSQL consolidation | Recorded | The baseline and isolated second-domain trial criteria are documented. |
+
+Close the checkpoint after the owner can use the manuals independently and active-system recovery checks pass. Record next checks for prototypes and inactive projects. Resume substantial feature work after the checkpoint closes. See the [operations summary](OPERATIONS.md).
 
 ## Roundtrip and shared evidence milestones
 

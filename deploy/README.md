@@ -1,12 +1,12 @@
 # Umbrella on the Mac Pro
 
-Umbrella uses `https://umbrella.allmyshit.org` on home Wi-Fi and over
-the existing `wg-home` WireGuard tunnel. The nginx site serves a simple
-deployment check at `/` until an application is ready.
+This runbook describes the proposed private HTTPS deployment. The nginx template
+serves a deployment check at `/`. Verify the live VPN, DNS, and proxy layout
+before applying the runbook.
 
 ## Bring up HTTPS
 
-1. Complete the [SlutTV home Wi-Fi setup](../../sluttv/docs/home-wifi.md)
+1. Complete the [SlutTV WireGuard setup](https://github.com/michael-d-stone/sluttv/blob/b48c8a327cd01b3faa7523aea7c7e2dfdf1a4946/docs/home-wifi.md)
    through its iPhone HTTPS check. Use the same Lego binary and root-only
    `/etc/sluttv/porkbun.env` for both sites. Use separate certificate state.
    Before starting nginx, check the enabled sites. If the stock

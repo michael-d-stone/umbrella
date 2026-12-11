@@ -52,7 +52,7 @@ Statuses reflect accepted requirements and conversation direction, *not* impleme
 | U-044 | **Accepted direction — 2026-12-10** | Roundtrip tracks catalog knowledge, wanted intent, monitoring, and possession independently. Spool owns execution for delegated jobs. | Spool delivery, production schema topology, and any consolidation remain separate design work. |
 | U-045 | **Accepted — 2026-12-10** | Operational sovereignty is foundational. A feature is done when it works, is verified and documented, and the owner can operate and maintain it independently. | [Documentation and completion](UMBRELLA.md#documentation-and-completion). |
 | U-046 | **Accepted direction — 2026-12-10** | Umbrella should become the authoritative shared administrative layer, informed by live inspection. | Commands are proposals. App-specific procedures stay with the app. See [central administration](UMBRELLA.md#central-administration). |
-| U-047 | **Accepted priority — 2026-12-10** | Audit existing software, infrastructure and recovery before commissioning substantial new functionality. | Inventory the whole ecosystem and verify active systems first. |
+| U-047 | **Accepted priority — 2026-12-10** | Audit existing software, infrastructure and recovery before commissioning substantial new functionality. | Inventory the whole ecosystem and verify active systems first. See the [checkpoint](ROADMAP.md#operations-and-documentation-checkpoint). |
 
 ## Conflict resolution / migration notes
 

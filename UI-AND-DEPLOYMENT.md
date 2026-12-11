@@ -79,6 +79,6 @@ A publicly trusted certificate avoids installing a custom certificate authority 
 
 ## 7. Hosting and maintenance
 
-**Host not selected:** the existing Debian computer and Raspberry Pi 4 remain candidates. Check actual storage, media workloads, and reachability before choosing. Start with native services and the minimum components needed for the first file-browser slice; PostgreSQL and AI are added when the capabilities using them need them.
+**Umbrella site pending:** a private HTTPS deployment template is available. Check the host's storage, workload, and reachability before installing the first file-browser slice. See the [deployment runbook](deploy/README.md).
 
 Provide supported component versions, reproducible setup, user-controlled upgrades, and understandable rollback and restore procedures. The operating goal is a stable way to run tools, without repeated migration between hosting, containers, virtual machines, or orchestration platforms. Off-site backups, snapshot scheduling, and encryption-key recovery remain to be designed; see [data and history](DATA-AND-HISTORY.md).

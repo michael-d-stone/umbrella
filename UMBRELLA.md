@@ -377,7 +377,7 @@ The applications may change. The formats may change. The principles should remai
 
 ### Document status and provenance
 
-Revision 04, December 10, 2026. Records the owner's confirmed operating and documentation requirements, establishes the retrospective checkpoint, and describes the proposed administrative layer. See the [decision register](DECISIONS.md).
+Revision 04, December 10, 2026. Records the owner's confirmed operating and documentation requirements, establishes the retrospective checkpoint, and describes the proposed administrative layer. See the [decision register](DECISIONS.md) and [operations checkpoint](OPERATIONS.md).
 
 Revision 03, December 10, 2026. Consolidated update of [Umbrella revision 02](https://github.com/michael-d-stone/sluttv/blob/b48c8a327cd01b3faa7523aea7c7e2dfdf1a4946/UMBRELLA.md), incorporating the Roundtrip design conversation and the companion [Roundtrip roadmap draft 01](https://github.com/michael-d-stone/sluttv/blob/b48c8a327cd01b3faa7523aea7c7e2dfdf1a4946/ROADMAP-DRAFT.md). Earlier evidence, identity, history, Unix primitives, CLI-first, PostgreSQL 16, Git, ZFS and core-infrastructure principles remain in force. New sections formalize the agreed Textual/responsive direction and knowledge/intent distinction, and record Spool origins, potential consolidation, Stockroom, Library and ERP applicability. Illustrative ERP ownership, expanded schema names, queue architecture, dependency choices and precise interface details remain proposals. This is not an implementation authorization, finalized schema, dependency manifest or live migration plan.
 
